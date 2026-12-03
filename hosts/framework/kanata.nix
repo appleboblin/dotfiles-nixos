@@ -22,7 +22,8 @@
             quote  (fork ' - (lsft rsft)) ;; ' -> _
             comma  (fork , / (lsft rsft)) ;; , -> ?
             hyphen (fork - ' (lsft rsft)) ;; - -> "
-            slash  (fork / , (lsft rsft)) ;; / -> <
+            slash  (fork / . (lsft rsft)) ;; / -> >
+            period (fork . , (lsft rsft)) ;; . -> <
           )
 
           ;; Default Graphite Anglemod
@@ -30,7 +31,7 @@
            grv  1    2    3    4    5    6      7    8    9       0      [      ]    bspc del
            tab  b    l    d    w    z    @quote f    o    u       j      ;      =    \
            lctl n    r    t    s    g    y      h    a    e       i      @comma ret
-           lsft q    x    m    c    v    k      p    .    @hyphen @slash rsft
+           lsft q    x    m    c    v    k      p    @period @hyphen @slash rsft
            lctl lalt lmet           spc              @ral rctl
           )
 
