@@ -92,7 +92,8 @@ kanata only changes the laptop's own keyboard. External keyboards work normally.
 
 The default layer is the Graphite layout (angle mod variant). A few other keys change too:
 
-- Shift on `'`, `,`, `-`, and `/` types `_`, `?`, `"`, and `<`, the way Graphite expects.
+- Shift on `'`, `,`, `-`, and `/` types `_`, `?`, `"`, and `>`, the way Graphite expects.
+- Shift on `.` types `<`. Plain Graphite puts `>` there, but here `<` and `>` are swapped so `<` sits on the left.
 - Caps Lock acts as Control.
 - Left Super and Left Alt are swapped.
 - `Ctrl+Q` sends `Ctrl+.` instead. This happens in both layouts.
