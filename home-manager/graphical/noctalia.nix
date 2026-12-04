@@ -112,7 +112,8 @@
         source = "community";
         wallpaper_scheme = "m3-content";
         templates = {
-          enable_builtin_templates = false;
+          enable_builtin_templates = true;
+          builtin_ids = [ "luciole" ];
           enable_community_templates = false;
         };
       };
