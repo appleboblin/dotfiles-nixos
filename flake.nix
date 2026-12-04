@@ -20,6 +20,7 @@
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
     # Apps
+    luciole.url = "github:noctalia-dev/luciole/cachix";
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
