@@ -54,6 +54,7 @@
       winbox
       wakeonlan
       claude-code
+      opencode
       (symlinkJoin {
         name = "orca-slicer";
         paths = [ orca-slicer ];
