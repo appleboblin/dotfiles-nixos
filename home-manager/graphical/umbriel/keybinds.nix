@@ -2,33 +2,9 @@
 let
   # umbriel-toggle-app <app-id> <launch command...>
   # if it's already focused, jump back to the previous window.
-  umbriel-toggle-app = pkgs.writeShellApplication {
-    name = "umbriel-toggle-app";
-    runtimeInputs = [
-      pkgs.jq
-      config.programs.umbriel.package
-    ];
-    text = ''
-      target_app="$1"; shift
-      state="$XDG_RUNTIME_DIR/umbriel-toggle-app-$target_app"
-      focused=$(umbriel focused-window --json 2>/dev/null || echo '{}')
-      focused_app=$(jq -r '.app_id // empty' <<<"$focused")
-
-      if [ "$focused_app" = "$target_app" ]; then
-        if [ -f "$state" ]; then
-          umbriel msg window-focus "$(<"$state")" >/dev/null 2>&1 || true
-        fi
-      else
-        jq -r '.id // empty' <<<"$focused" > "$state"
-        id=$(umbriel windows --json |
-          jq -r --arg a "$target_app" 'first(.[] | select(.app_id == $a)) | .id // empty')
-        if [ -n "$id" ]; then
-          umbriel msg window-focus "$id" >/dev/null
-        else
-          exec "$@"
-        fi
-      fi
-    '';
+  # pkgs/umbriel-tools installs it under that name.
+  umbriel-tools = pkgs.callPackage ../../../pkgs/umbriel-tools {
+    noctalia = config.programs.noctalia.package;
   };
 
   noctalia = args: "spawn noctalia msg ${args}";
@@ -61,7 +37,7 @@ let
   );
 in
 {
-  home.packages = [ umbriel-toggle-app ];
+  home.packages = [ umbriel-tools ];
 
   programs.umbriel.settings.keybinds = {
     # media / brightness (also work on the lock screen)
