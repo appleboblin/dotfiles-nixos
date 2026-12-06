@@ -138,6 +138,12 @@
           tab_size = 4;
           format_on_save = "on";
         };
+        Rust = {
+          # https://zed.dev/docs/languages/rust
+          # match rustfmt's default indent (4 spaces)
+          tab_size = 4;
+          format_on_save = "on";
+        };
       };
 
       # Language servers
