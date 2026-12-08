@@ -12,7 +12,9 @@ pub struct Window {
     pub id: String,
     pub app_id: String,
     pub title: String,
-    pub focused: bool,
+    /// Has keyboard focus. Umbriel's `focused` only means "focused on its own
+    /// workspace", so a window on a hidden workspace can have it too.
+    pub active: bool,
 }
 
 #[derive(Debug, Deserialize)]
@@ -171,13 +173,13 @@ mod tests {
 
     #[test]
     fn parses_window_with_extra_fields() {
-        let reply = r#"{"ok":{"id":"0x1","app_id":"spotify","title":"Spotify","focused":true,"workspace":3,"floating":false}}"#;
+        let reply = r#"{"ok":{"id":"0x1","app_id":"spotify","title":"Spotify","focused":true,"active":true,"workspace":3,"floating":false}}"#;
         let value = parse_reply(reply).expect("reply should parse");
         let window: Window = serde_json::from_value(value).expect("window should parse");
         assert_eq!(window.id, "0x1");
         assert_eq!(window.app_id, "spotify");
         assert_eq!(window.title, "Spotify");
-        assert!(window.focused);
+        assert!(window.active);
     }
 
     #[test]

@@ -300,10 +300,7 @@ fn show_mirror(title: &str, args: &[&str]) -> Result<(), String> {
         match subscription.next(Some(remaining)) {
             Ok(data) => match serde_json::from_value::<Vec<ipc::Window>>(data) {
                 Ok(windows) => {
-                    if windows
-                        .iter()
-                        .any(|window| window.focused && window.title == title)
-                    {
+                    if has_focus(&windows, title) {
                         break;
                     }
                 }
@@ -327,6 +324,13 @@ fn show_mirror(title: &str, args: &[&str]) -> Result<(), String> {
     }
 
     Ok(())
+}
+
+/// Whether the window titled `title` has keyboard focus.
+fn has_focus(windows: &[ipc::Window], title: &str) -> bool {
+    windows
+        .iter()
+        .any(|window| window.active && window.title == title)
 }
 
 fn watch(state_path: &Path, lock_path: &Path) -> Result<(), String> {
@@ -468,6 +472,30 @@ mod tests {
             },
         ];
         assert_eq!(pick_external(&outputs), Some("DP-1".to_string()));
+    }
+
+    fn window(title: &str, focused: bool, active: bool) -> ipc::Window {
+        serde_json::from_value(serde_json::json!({
+            "id": "0x1",
+            "app_id": "at.yrlf.wl_mirror",
+            "title": title,
+            "focused": focused,
+            "active": active,
+        }))
+        .expect("window should parse")
+    }
+
+    #[test]
+    fn mirror_needs_keyboard_focus() {
+        // Focused on its own workspace (the external output) but not active.
+        let windows = [window("present-mirror DP-1", true, false)];
+        assert!(!has_focus(&windows, "present-mirror DP-1"));
+
+        let windows = [window("present-mirror DP-1", true, true)];
+        assert!(has_focus(&windows, "present-mirror DP-1"));
+
+        let windows = [window("other", true, true)];
+        assert!(!has_focus(&windows, "present-mirror DP-1"));
     }
 
     #[test]
