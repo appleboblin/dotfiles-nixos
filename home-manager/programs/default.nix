@@ -11,7 +11,6 @@
     ./nixvim/default.nix
     ./obs-studio.nix
     ./spicetify.nix
-    ./thunar.nix
     ./vivaldi.nix
     ./wordcount.nix
     ./zed-editor.nix

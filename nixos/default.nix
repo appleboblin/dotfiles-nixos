@@ -257,18 +257,6 @@
     dconf.enable = true;
     yubikey-touch-detector.enable = true;
 
-    # Thunar
-    xfconf.enable = true;
-    # file-roller.enable = true;
-    thunar = {
-      enable = true;
-      plugins = with pkgs; [
-        thunar-archive-plugin
-        thunar-media-tags-plugin
-        thunar-volman
-      ];
-    };
-
     nh = {
       enable = true;
       flake = "/home/${user}/dotfiles-nixos";
