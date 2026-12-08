@@ -39,9 +39,9 @@ Window rules match on `app_id` or `title`, and both are regular expressions. `um
 
 ## wl-mirror windows
 
-Presentation mode works around two things Umbriel does with wl-mirror. Keep them in mind before simplifying `hosts/framework/present.nix`.
+Presentation mode works around two things Umbriel does with wl-mirror. Keep them in mind before simplifying `pkgs/umbriel-tools/src/present.rs`.
 
-The first is that a wl-mirror window gets no picture if it opens without focus. With `default_focused = false` in its window rule, it stays black until you click it. The script lets the window take focus when it opens and then gives focus back to the window you were using.
+The first is that a wl-mirror window gets no picture if it opens without focus. With `default_focused = false` in its window rule, it stays black until you click it. The program waits for the mirror window to take focus, for up to 3 s, then gives focus back to the window you were using.
 
 The second is that Umbriel ignores wl-mirror's `--fullscreen-output` option. The mirror would open fullscreen on the laptop screen instead of the external display. To get around this, the script puts the display's name in the window title, like `present-mirror DP-2`. There's one window rule for each display name, and it sends the window to that display. If a dock or adapter uses a name that isn't in the `connectors` list in `present.nix`, mirror mode opens on the laptop screen. Add the name to the list to fix it.
 

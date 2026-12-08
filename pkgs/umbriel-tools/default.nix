@@ -32,6 +32,7 @@ rustPlatform.buildRustPackage {
   # One binary, called by several names (see src/main.rs)
   postInstall = ''
     ln -s umbriel-tools $out/bin/umbriel-toggle-app
+    ln -s umbriel-tools $out/bin/present
   '';
 
   meta.mainProgram = "umbriel-tools";

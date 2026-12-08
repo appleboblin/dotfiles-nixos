@@ -15,7 +15,7 @@ Everything below applies to both boards.
 
 ## Presentation mode
 
-When an external display is plugged in, `Mod+P` cycles through three modes: off, extend, and mirror, then back to off. If no external display is connected, the key does nothing. The code is in `hosts/framework/present.nix`.
+When an external display is plugged in, `Mod+P` cycles through three modes: off, extend, and mirror, then back to off. If no external display is connected, the key does nothing. The logic is in `pkgs/umbriel-tools/src/present.rs`; the keybind, window rules, and `present-watch` service are in `hosts/framework/present.nix`.
 
 | Mode   | External display                              | Laptop screen                                                   |
 | ------ | --------------------------------------------- | --------------------------------------------------------------- |
