@@ -5,24 +5,35 @@ let
   rtcwake = "${pkgs.util-linux}/bin/rtcwake";
   systemctl = "${pkgs.systemd}/bin/systemctl";
 
-  check = pkgs.writeShellScript "lowbat-check" ''
-    bat=$(echo /sys/class/power_supply/BAT*)
-    lid=$(cat /proc/acpi/button/lid/*/state 2>/dev/null)
+  check = pkgs.writeShellApplication {
+    name = "lowbat-check";
+    runtimeInputs = [
+      pkgs.util-linux
+      pkgs.coreutils
+    ];
+    text = ''
+      bats=(/sys/class/power_supply/BAT*)
+      bat=''${bats[0]}
+      lid=$(cat /proc/acpi/button/lid/*/state 2>/dev/null || true)
 
-    # Lid open = user woke it: normal resume
-    if [[ "$lid" != *closed* ]]; then
-      ${rtcwake} -m disable
-      exit 0
-    fi
+      # Lid open = user woke it: normal resume
+      if [[ "$lid" != *closed* ]]; then
+        rtcwake -m disable
+        exit 0
+      fi
 
-    if [[ $(cat "$bat/status") == Discharging ]] \
-       && (( $(cat "$bat/capacity") < ${toString threshold} )); then
-      ${pkgs.systemd}/bin/systemd-run --on-active=2 ${systemctl} poweroff
-    else
-      # Same pattern as your fprintd unit: don't call suspend from inside suspend.target
-      ${pkgs.systemd}/bin/systemd-run --on-active=5 ${systemctl} suspend
-    fi
-  '';
+      # A failed read must not stop the script, or the laptop stays awake
+      # with the lid closed. Fall through to suspending again instead.
+      status=$(<"$bat/status") || status=unknown
+      capacity=$(<"$bat/capacity") || capacity=100
+      if [[ $status == Discharging ]] && (( capacity < ${toString threshold} )); then
+        ${pkgs.systemd}/bin/systemd-run --on-active=2 ${systemctl} poweroff
+      else
+        # Don't call suspend from inside suspend.target
+        ${pkgs.systemd}/bin/systemd-run --on-active=5 ${systemctl} suspend
+      fi
+    '';
+  };
 in
 {
   systemd.services = {
@@ -41,7 +52,7 @@ in
       after = [ "systemd-suspend.service" ];
       serviceConfig = {
         Type = "oneshot";
-        ExecStart = check;
+        ExecStart = "${check}/bin/lowbat-check";
       };
     };
   };
