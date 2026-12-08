@@ -22,8 +22,10 @@ let
         exit 0
       fi
 
-      status=$(<"$bat/status")
-      capacity=$(<"$bat/capacity")
+      # A failed read must not stop the script, or the laptop stays awake
+      # with the lid closed. Fall through to suspending again instead.
+      status=$(<"$bat/status") || status=unknown
+      capacity=$(<"$bat/capacity") || capacity=100
       if [[ $status == Discharging ]] && (( capacity < ${toString threshold} )); then
         ${pkgs.systemd}/bin/systemd-run --on-active=2 ${systemctl} poweroff
       else
