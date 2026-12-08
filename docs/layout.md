@@ -51,6 +51,7 @@ hosts/
   desktop/              the desktop
   framework/            both Framework boards, plus amd.nix and intel.nix
 templates/            dev environments for the init command
+pkgs/                 programs built from this repo: umbriel-tools (Rust)
 .github/workflows/    CI (see ci.md)
 ```
 
