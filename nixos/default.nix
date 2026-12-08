@@ -138,7 +138,7 @@
       })
     ];
 
-    # Enable the OpenSSH daemon. Reachable over Tailscale only (see networking.firewall).
+    # Enable the OpenSSH daemon. Reachable over Tailscale by default (see networking.firewall); hosts can open more.
     openssh = {
       enable = true;
       openFirewall = lib.mkDefault false;

@@ -72,7 +72,7 @@ CI updates `flake.lock` every Monday and merges it once every host builds. Use `
 ### Tailscale
 
 1. Run `sudo tailscale up` and log in.
-2. The laptop only accepts SSH over Tailscale, so connect with its Tailscale name or IP, for example `ssh appleboblin@framework`. The desktop also accepts SSH from the local network. Both only allow key login.
+2. Connect over SSH with the Tailscale name or IP, for example `ssh appleboblin@framework`. The laptop also accepts SSH from `192.168.88.0/24`, and the desktop accepts it from any local network. Both only allow key login.
 
 ### fcitx5
 

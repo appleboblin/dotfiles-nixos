@@ -16,6 +16,15 @@
 
   networking.hostId = "3f4e9fd8";
 
+  # SSH from the home LAN as well as Tailscale. The rule matches the source
+  # address, so it also applies on any other network that uses 192.168.88.0/24.
+  networking.firewall.extraCommands = ''
+    iptables -A nixos-fw -p tcp -s 192.168.88.0/24 --dport 22 -j nixos-fw-accept
+  '';
+  networking.firewall.extraStopCommands = ''
+    iptables -D nixos-fw -p tcp -s 192.168.88.0/24 --dport 22 -j nixos-fw-accept || true
+  '';
+
   hardware = {
     bluetooth = {
       enable = true;
