@@ -58,6 +58,15 @@
     ## everything inside of these brackets are Zed options.
     # https://zed.dev/docs/configuring-zed
     userSettings = {
+      # https://zed.dev/docs/ai/external-agents
+      agent_servers.opencode = {
+        type = "registry";
+        default_config_options = {
+          effort = "max";
+          model = "opencode-go/deepseek-v4.1-flash";
+        };
+      };
+
       node = {
         path = lib.getExe pkgs.nodejs;
         npm_path = lib.getExe' pkgs.nodejs "npm";
