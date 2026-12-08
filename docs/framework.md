@@ -72,7 +72,7 @@ The fingerprint reader is enabled, and its service restarts a couple of seconds 
 
 ## SSH
 
-The laptop only accepts SSH over Tailscale. Port 22 is closed on every other network. Only key login is allowed, and root can't log in.
+The laptop accepts SSH over Tailscale and from addresses in `192.168.88.0/24`, the home network. Port 22 is closed to everything else. The firewall rule only checks the source address, so it also lets in machines on any other network that happens to use `192.168.88.0/24`. Only key login is allowed, and root can't log in.
 
 ## Display
 
