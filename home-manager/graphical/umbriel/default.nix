@@ -33,7 +33,11 @@
           disable_while_typing = true;
         };
         mouse.natural_scroll = false;
-        focus.follows_mouse = "sloppy";
+        focus = {
+          follows_mouse = "sloppy";
+          hover_raise_delay_ms = 500;
+        };
+        tiled_edge_resize = true;
         cursor = {
           theme = config.home.pointerCursor.name;
           inherit (config.home.pointerCursor) size;
