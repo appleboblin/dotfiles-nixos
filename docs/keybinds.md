@@ -64,6 +64,10 @@ The media, volume, and brightness keys go through Noctalia. They work on the loc
 | `Mod+Alt+Y` and `Mod+Alt+E`         | Make the window 10% narrower or wider |
 | `Mod+Shift+Alt+Y` and `Mod+Shift+Alt+E` | Make the window 10% shorter or taller |
 
+Tiled windows also resize by dragging their border or outer edge with the mouse, no modifier needed. Double-clicking the edge between two windows gives them equal sizes.
+
+Focus follows the mouse straight away, but a hovered window only comes to the front after the pointer rests on it for half a second.
+
 ### Workspaces
 
 | Keys                        | What it does                          |

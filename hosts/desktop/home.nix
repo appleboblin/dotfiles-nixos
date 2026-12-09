@@ -257,10 +257,9 @@ in
       };
 
       keybinds = lib.listToAttrs (
-        lib.concatMap (n: [
-          (lib.nameValuePair "Mod+${n}" (lib.mkForce "workspace-switch --name ${n}"))
-          (lib.nameValuePair "Mod+Shift+${n}" (lib.mkForce "column-move-to-workspace --name ${n}"))
-        ]) (map toString (lib.range 1 9))
+        map (n: lib.nameValuePair "Mod+Shift+${n}" (lib.mkForce "column-move-to-workspace ${n}")) (
+          map toString (lib.range 1 9)
+        )
       );
     };
   };

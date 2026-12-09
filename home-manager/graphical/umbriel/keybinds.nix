@@ -26,11 +26,11 @@ let
       [
         {
           name = "Mod+${key}";
-          value = "workspace-switch --name ${key}";
+          value = "workspace-switch ${key}";
         }
         {
           name = "Mod+Shift+${key}";
-          value = "window-move-to-workspace --name ${key}";
+          value = "window-move-to-workspace ${key}";
         }
       ]
     ) (builtins.genList (i: i + 1) 9)
