@@ -55,6 +55,7 @@
       wakeonlan
       claude-code
       opencode
+      bun
       (symlinkJoin {
         name = "orca-slicer";
         paths = [ orca-slicer ];
