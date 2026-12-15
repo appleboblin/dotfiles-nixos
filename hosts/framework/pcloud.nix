@@ -67,7 +67,13 @@ in
         };
       };
       pcloud-watch = {
-        Unit.Description = "Start/stop pCloud based on Wi-Fi and power";
+        Unit = {
+          Description = "Start/stop pCloud based on Wi-Fi and power";
+          # pcloud-triggers.nix can start this from outside the session, so
+          # refuse to run (and start pCloud) without a graphical session
+          Requisite = [ "graphical-session.target" ];
+          After = [ "graphical-session.target" ];
+        };
         Service = {
           Type = "oneshot";
           ExecStart = "${pcloud-watch}/bin/pcloud-watch";

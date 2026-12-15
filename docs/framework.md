@@ -59,7 +59,7 @@ Bluetooth remembers whether you left it on or off, no matter how you changed it.
 
 ## pCloud
 
-pCloud only runs when the laptop is on Wi-Fi and plugged in. `pcloud.nix` checks every 2 minutes.
+pCloud only runs when the laptop is on Wi-Fi and plugged in. `pcloud.nix` checks every 2 minutes. `pcloud-triggers.nix` also runs the check as soon as Wi-Fi connects or disconnects or the charger is plugged in or out, so those changes take effect within a few seconds.
 
 - It starts pCloud when the laptop is on Wi-Fi and AC power.
 - It stops pCloud right away if you turn Wi-Fi off, or if the battery drops below 15% while unplugged.
