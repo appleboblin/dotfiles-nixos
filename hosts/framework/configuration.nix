@@ -10,6 +10,7 @@
     ./bluetooth-power.nix
     ./kanata.nix
     ./low-battery-shutdown.nix
+    ./pcloud-triggers.nix
   ];
 
   boot.zfs.requestEncryptionCredentials = true;
