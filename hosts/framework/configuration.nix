@@ -63,6 +63,8 @@
       # Lid close: logind suspends (works at the greeter too); Noctalia locks
       # first via lockscreen.lock_before_suspend (default true).
     };
+
+    speechd.enable = true;
   };
 
   systemd = {

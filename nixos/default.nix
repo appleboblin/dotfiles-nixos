@@ -91,7 +91,7 @@
       pulse.enable = true;
     };
 
-    speechd.enable = false;
+    speechd.enable = lib.mkDefault false;
 
     # Power handeling
     power-profiles-daemon.enable = true;
