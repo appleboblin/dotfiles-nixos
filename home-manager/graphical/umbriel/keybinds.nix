@@ -63,6 +63,7 @@ in
     "Mod+Ctrl+L" = noctalia "session lock";
     "Mod+Shift+X" = "spawn loginctl lock-session";
     "Mod+Return" = once "spawn footclient";
+    "Mod+Shift+Return" = once "spawn footclient herdr";
 
     # apps
     "Mod+S" = once "spawn umbriel-toggle-app spotify spotify";
