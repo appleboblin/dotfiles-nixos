@@ -11,6 +11,7 @@ The direction keys are Y, H, A, and E, for left, down, up, and right. On the lap
 | Keys                   | What it does                                           |
 | ---------------------- | ------------------------------------------------------ |
 | `Mod+Return`           | Opens a terminal                                       |
+| `Mod+Shift+Return`     | Opens herdr in a terminal, or reattaches to it         |
 | `Mod+Space`            | Opens the launcher                                     |
 | `Mod+V`                | Opens clipboard history                                |
 | `Mod+S`                | Jumps to Spotify, starting it if needed. Press again to jump back. |
@@ -82,6 +83,27 @@ Vesktop, Element, and Spotify always open on `stuff`. They open maximized and do
 ### When shortcuts stop working
 
 Some games and remote desktop apps grab the keyboard, and then Umbriel's shortcuts stop working. Press `Mod+Shift+Escape` to get them back. Press it again to let the app grab the keyboard again.
+
+## herdr
+
+[herdr](https://herdr.dev/docs/) is a terminal multiplexer for coding agents. Its config is in `home-manager/programs/herdr.nix`. Run `herdr` or press `Mod+Shift+Return` to start it or reattach. Closing the window leaves the agents running.
+
+Press `Ctrl+B` first, then the key. `Ctrl+B ?` lists every bind. These differ from herdr's defaults:
+
+| After `Ctrl+B`        | What it does                                         |
+| --------------------- | ---------------------------------------------------- |
+| `Y` `H` `A` `E`       | Focuses the pane to the left, below, above, or right |
+| `Shift+E`             | Opens the scrollback in the editor                   |
+| `T`                   | Opens a scratch fish shell in a popup                |
+| `.` and `,`           | Jumps to the next or previous agent                  |
+| `Alt+1` to `Alt+9`    | Jumps to an agent by its place in the sidebar        |
+| `Shift+1` to `Shift+9` | Switches workspace                                  |
+
+In navigate mode, `Y` `H` `A` `E` move between panes without `Ctrl+B`.
+
+Home Manager owns `config.toml`, so changes in herdr's settings screen can't be saved. Change `herdr.nix` instead. Run `herdr server reload-config` after a rebuild to apply it.
+
+For session resume after a restart, install the agent hooks once per machine: `herdr integration install claude` and `herdr integration install opencode`. They write to `~/.claude` and `~/.config/opencode`, which Home Manager doesn't manage.
 
 ## Laptop only
 

@@ -7,6 +7,7 @@
     ./foot.nix
     ./games.nix
     ./gh.nix
+    ./herdr.nix
     ./luciole.nix
     ./nixvim/default.nix
     ./obs-studio.nix
