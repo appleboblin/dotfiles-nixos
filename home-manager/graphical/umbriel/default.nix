@@ -49,7 +49,7 @@
         corner_radius = 0;
         shadow.enabled = false;
         tab_bar = {
-          style = "indicator";
+          title_format = ""; # thin slots without titles
           position = "left";
           height = 5;
           hide_when_single = true;
