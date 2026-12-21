@@ -25,10 +25,18 @@ in
     description = "Run pcloud-watch now after a Wi-Fi or power change";
     serviceConfig = {
       Type = "oneshot";
-      # "-": it fails harmlessly when the user isn't logged in, or when
-      # pcloud-watch refuses to start outside the graphical session
-      ExecStart = "-${systemctl} --user -M ${user}@ start --no-block pcloud-watch.service";
+      User = user;
     };
+    # Not "systemctl -M user@": that opens a login session without a password.
+    # When Wi-Fi connects before login, it starts gnome-keyring locked, and the
+    # real login then can't unlock it.
+    script = ''
+      XDG_RUNTIME_DIR="/run/user/$(id -u)"
+      export XDG_RUNTIME_DIR
+      # Nothing to do when the user isn't logged in
+      [[ -S $XDG_RUNTIME_DIR/systemd/private ]] || exit 0
+      systemctl --user start --no-block pcloud-watch.service || true
+    '';
   };
 
   networking.networkmanager.dispatcherScripts = [

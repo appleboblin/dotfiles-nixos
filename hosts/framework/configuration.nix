@@ -96,8 +96,15 @@
         before = [ "sleep.target" ];
         serviceConfig = {
           Type = "oneshot";
-          ExecStart = "${pkgs.systemd}/bin/systemctl --user -M ${user}@ stop pcloud.service";
+          User = user;
         };
+        # Not "systemctl -M user@", see pcloud-kick in pcloud-triggers.nix
+        script = ''
+          XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          export XDG_RUNTIME_DIR
+          [[ -S $XDG_RUNTIME_DIR/systemd/private ]] || exit 0
+          systemctl --user stop pcloud.service
+        '';
       };
     };
 
