@@ -86,7 +86,7 @@ It also works the other way round. A Home Manager module can read system setting
 | Option                           | Default | What turning it on does                                              |
 | -------------------------------- | ------- | -------------------------------------------------------------------- |
 | `custom.games.enable`            | off     | Installs Steam with Proton GE, plus r2modman, Prism Launcher and Lutris |
-| `virtualisation.libvirtd.enable` | off     | Also sets up virt-manager, USB passthrough, the firewall, and the `libvirtd` group |
+| `virtualisation.libvirtd.enable` | off     | Also sets up virt-manager, USB passthrough, and the `libvirtd` group |
 | `virtualisation.docker.enable`   | off     | Also adds you to the `docker` group                                  |
 | `services.transmission.enable`   | off     | Also installs the desktop app and makes it open magnet links         |
 | `custom.transmission.vpn.enable` | off     | Runs Transmission only through Proton VPN, with a kill switch and port forwarding, and swaps the desktop app for Tremotesf (see [desktop.md](desktop.md#torrents-through-proton-vpn)) |

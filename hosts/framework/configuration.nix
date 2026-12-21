@@ -109,6 +109,10 @@
         login.fprintAuth = false;
         greetd.fprintAuth = false;
         sudo.fprintAuth = false;
+        # The other ways to become root: pkexec and GUI prompts, su, and run0
+        polkit-1.fprintAuth = false;
+        su.fprintAuth = false;
+        systemd-run0.fprintAuth = false;
       };
     };
   };

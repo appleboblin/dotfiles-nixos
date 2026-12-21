@@ -14,8 +14,9 @@
       device = "/dev/disk/by-label/NIXBOOT";
       fsType = "vfat";
       options = [
-        "fmask=0022"
-        "dmask=0022"
+        # Root only, because the boot loader's random seed is in here
+        "fmask=0077"
+        "dmask=0077"
       ];
     };
 
