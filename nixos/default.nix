@@ -178,7 +178,6 @@
         };
       };
     };
-    pki.certificateFiles = [ ./keys/homelab-ca.crt ];
   };
 
   xdg.portal = {
