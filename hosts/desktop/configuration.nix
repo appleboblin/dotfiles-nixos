@@ -62,7 +62,7 @@
 
   services = {
     lact.enable = true;
-    # transmission.enable = true;
+    transmission.enable = false;
     hardware.bolt.enable = true;
     # Wake from suspend: BT wake broke for some reason
     udev.extraRules = ''
@@ -102,6 +102,8 @@
   # '';
 
   custom.games.enable = true;
+  # Transmission only goes out through Proton VPN (see docs/desktop.md)
+  custom.transmission.vpn.enable = true;
 
   programs.kdeconnect.enable = false;
 
