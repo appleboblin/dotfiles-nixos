@@ -34,7 +34,7 @@ Ollama is installed with ROCm support, but it doesn't start at boot. Start it wi
 
 ## Gaming
 
-The desktop turns on `custom.games`. That installs Steam with Proton GE, Remote Play, and local network game transfers, along with r2modman and Prism Launcher. Xbox controllers work through the `xone` driver.
+The desktop turns on `custom.games`. That installs Steam with Proton GE, Remote Play, and local network game transfers, along with r2modman, Prism Launcher, and Lutris. Xbox controllers work through the `xone` driver.
 
 ## Waking up
 
