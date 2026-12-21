@@ -78,6 +78,8 @@ in
     "Mod+Ctrl+F" = once "window-toggle-floating";
     "Mod+Tab" = "window-focus-switch-floating";
     "Mod+W" = once "column-toggle-tabbed";
+    "Mod+Alt+H" = "column-focus-tab-next";
+    "Mod+Alt+A" = "column-focus-tab-previous";
     "Mod+C" = "window-center";
     "Mod+O" = once "overview-toggle";
     "Mod+Period" = "window-consume-or-expel-left";
