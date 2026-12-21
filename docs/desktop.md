@@ -67,7 +67,7 @@ Waking from USB is set per device in `udev.extraRules`. Two devices are allowed 
 
 ## Differences from the laptop
 
-- SSH also works from the local network, not just over Tailscale.
+- SSH also works from any local network. The laptop only accepts it over Tailscale.
 - Bluetooth turns on at boot, with experimental features and fast connect enabled.
 - The ZFS pool isn't encrypted.
 - EasyEffects runs for audio processing.
