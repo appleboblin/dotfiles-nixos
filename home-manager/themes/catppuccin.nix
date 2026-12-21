@@ -20,9 +20,6 @@ in
     enable = true;
     flavor = "macchiato";
     accent = "pink";
-
-    foot.enable = false;
-    cursors.enable = false;
   };
 
   home.pointerCursor = {

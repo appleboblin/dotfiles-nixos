@@ -62,6 +62,7 @@
 
   services = {
     lact.enable = true;
+    speechd.enable = true;
     transmission.enable = false;
     hardware.bolt.enable = true;
     # Wake from suspend: BT wake broke for some reason
