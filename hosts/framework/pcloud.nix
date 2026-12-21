@@ -63,7 +63,7 @@ in
         Service = {
           ExecStart = "${pkgs.pcloud}/bin/pcloud";
           # clean up the FUSE mount if pcloud gets killed
-          ExecStopPost = "-/run/wrappers/bin/fusermount -uz %h/pCloudDrive";
+          ExecStopPost = "-/run/wrappers/bin/fusermount3 -uz %h/pCloudDrive";
         };
       };
       pcloud-watch = {
