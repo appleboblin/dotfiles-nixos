@@ -40,6 +40,7 @@ The media, volume, and brightness keys go through Noctalia. They work on the loc
 | `Mod+C`                    | Centers the window                                   |
 | `Mod+G`                    | Cycles the column width through 25%, 33%, 50%, and 100% |
 | `Mod+W`                    | Turns tabs on or off for the column                  |
+| `Mod+Alt+H` and `Mod+Alt+A` | Switch to the next or previous tab in the column    |
 | `Mod+O`                    | Opens the overview                                   |
 | `Mod+Period`               | Moves the window into the column on its left, or out of its column |
 | `Mod+Minus` or `Mod+Shift+K` | Does the same toward the right                     |
