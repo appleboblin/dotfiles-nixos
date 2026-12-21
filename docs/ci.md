@@ -18,7 +18,11 @@ Pull requests that only change documentation skip the builds. That means every c
 
 ## update.yml
 
-Every Monday at 07:37 UTC, this workflow updates `flake.lock` and opens a pull request. The pull request merges by itself once the required checks pass, so `main` only ever gets a lock file that builds. To get it on a machine, run `update`.
+Every Monday at 07:37 UTC, this workflow updates `flake.lock` and opens a pull request. It doesn't merge by itself. The checks only prove that the new versions build, not that they're safe, and code from the flake inputs runs as root.
+
+Before merging, look at what changed in the smaller inputs, such as Noctalia, Umbriel, and VPN-Confinement. Waiting a few days also gives people time to notice a bad release. After merging, run `update` on each machine.
+
+Every action in the workflows is pinned to a commit hash, because a tag can be moved to different code later. The comment after the hash says which version it is.
 
 The workflow uses a personal token stored as `GH_TOKEN_FOR_UPDATES`. Pull requests opened with GitHub's default token don't start other workflows, so the builds would never run without it.
 
