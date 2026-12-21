@@ -7,7 +7,11 @@
   ...
 }:
 {
-  imports = [ inputs.nixos-hardware.nixosModules.framework-13-7040-amd ];
+  imports = [
+    inputs.nixos-hardware.nixosModules.framework-13-7040-amd
+    # Only here because the keys and firmware settings belong to one board
+    ./secure-boot.nix
+  ];
 
   boot.kernelModules = [ "kvm-amd" ];
 

@@ -6,12 +6,12 @@ Both Framework 13 boards use the config in `hosts/framework/`. The only differen
 
 | Host              | Board          | File        | What the file adds                                              |
 | ----------------- | -------------- | ----------- | --------------------------------------------------------------- |
-| `framework`       | Ryzen 7040     | `amd.nix`   | The nixos-hardware module for the AMD board, and `amdgpu_top`    |
+| `framework`       | Ryzen 7040     | `amd.nix`   | The nixos-hardware module for the AMD board, `amdgpu_top`, and [Secure Boot](#secure-boot) |
 | `framework-intel` | Intel 12th-gen | `intel.nix` | The nixos-hardware module for the Intel board, and `intel-gpu-tools` |
 
 No machine runs `framework-intel` yet. It's there for when the old Intel board goes into its own case. Because it shares everything else with `framework`, it stays up to date without any extra work. After the first install, its hostname will still be `framework`, so switch once with `nh os switch -H framework-intel`.
 
-Everything below applies to both boards.
+Everything below applies to both boards, except Secure Boot.
 
 ## Presentation mode
 
@@ -65,6 +65,32 @@ pCloud only runs when the laptop is on Wi-Fi and plugged in. `pcloud.nix` checks
 - It stops pCloud right away if you turn Wi-Fi off, or if the battery drops below 15% while unplugged.
 - It waits a while before stopping pCloud in other cases. It waits 5 minutes after losing the Wi-Fi connection and 10 minutes after you unplug.
 - pCloud also stops before the laptop sleeps. If pCloud gets killed, its drive is unmounted cleanly.
+
+## Secure Boot
+
+Only the Ryzen board uses this. `secure-boot.nix` replaces the normal systemd-boot setup with [Lanzaboote](https://github.com/nix-community/lanzaboote), which signs the boot loader and every generation in the boot menu. The keys belong to this laptop and are stored in `/var/lib/sbctl`, on the encrypted disk. The firmware refuses to start anything that isn't signed with a key it knows.
+
+Secure Boot only helps if nobody else can turn it off, so set a supervisor password in the firmware settings.
+
+### Setting it up
+
+Do these steps in order. If you turn on Secure Boot before everything is signed, the laptop won't start until you turn it off again. Have a NixOS USB stick ready before you begin.
+
+1. Create the keys with `sudo nix run nixpkgs#sbctl -- create-keys`. On a new install, skip this step, because the first boot creates them.
+2. Rebuild, then run `sudo sbctl verify`. Everything in `EFI/BOOT`, `EFI/systemd`, and `EFI/Linux` has to be signed. The files in `EFI/nixos` are not signed, and that's expected, because the signed files check their hashes.
+3. Reboot with Secure Boot still off, and make sure the laptop starts normally.
+4. Run `systemctl reboot --firmware-setup` and open "Administer Secure Boot". Under "PK Options", "KEK Options", and "DB Options", delete each signature one at a time. Leave "DBX Options" alone. Don't use "Erase all Secure Boot Settings", because it's broken on most Framework models. Press F10 to save.
+5. Back in NixOS, `sudo sbctl status` should say that Setup Mode is enabled. Run `sudo sbctl enroll-keys --microsoft --firmware-builtin`. The two options keep the Microsoft and Framework keys, which firmware updates need.
+6. Go back to the firmware settings, turn on "Enforce Secure Boot" under "Administer Secure Boot", and save.
+7. Check that `bootctl status` says `Secure Boot: enabled (user)`.
+
+### Living with it
+
+- Rebuilds sign new generations by themselves.
+- Don't switch to a config from before `secure-boot.nix` was added, or to a branch without it, while Secure Boot is on. It would install an unsigned boot loader. Picking an older generation in the boot menu is fine.
+- The NixOS USB stick isn't signed, so turn Secure Boot off before you start from it.
+- If the laptop doesn't start, turn off "Enforce Secure Boot" in the firmware settings. It will start as it did before, and you can fix the problem from there.
+- To remove Secure Boot for good, turn it off in the firmware settings first, then remove the import from `amd.nix` and rebuild.
 
 ## Fingerprint reader
 
