@@ -210,7 +210,12 @@
 
   documentation.doc.enable = false;
 
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config = {
+    allowUnfree = true;
+    # Radicle is marked insecure because traffic between nodes isn't encrypted,
+    # so private repos aren't private. Fine for public repos (home-manager/programs/radicle.nix).
+    allowInsecurePredicate = pkg: lib.getName pkg == "radicle-node";
+  };
 
   environment = {
     sessionVariables = {

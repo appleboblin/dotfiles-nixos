@@ -32,9 +32,32 @@ The AMD GPU is set up for ROCm, so compute apps can use it. `lact` is installed 
 
 Ollama is installed with ROCm support, but it doesn't start at boot. Start it with `sudo systemctl start ollama`. It listens on port 11434, and the firewall only lets one machine on the local network reach it, `192.168.88.2`. Models stay loaded for 30 minutes after their last use. The context is capped at 16k tokens to leave some free video memory.
 
+## Torrents through Proton VPN
+
+The desktop runs Transmission as a system service, and `custom.transmission.vpn.enable` keeps it inside a network namespace called `proton` (set up by [VPN-Confinement](https://github.com/Maroka-chan/VPN-Confinement)). The only way out of that namespace is a WireGuard tunnel to Proton, so if the tunnel goes down Transmission has no internet at all. That's the kill switch. The rest of the system doesn't use the VPN.
+
+To set it up:
+
+1. On the Proton website, create a WireGuard config for a **P2P** server with **NAT-PMP (port forwarding)** turned on.
+2. Add `PersistentKeepalive = 25` to its `[Peer]` section, so the tunnel stays up for incoming peers.
+3. Save it as `/etc/wireguard/proton-transmission.conf`, owned by root, with `chmod 600`. It stays out of the Nix store and out of git.
+
+Open the web UI at `http://192.168.15.1:9091`, or use Tremotesf with server `192.168.15.1` and port `9091`. Magnet links open in Tremotesf. Only the desktop itself can reach the daemon. The desktop app `transmission-gtk` isn't installed, because it runs its own torrents outside the VPN.
+
+Downloads go to `/var/lib/transmission/Downloads`. The user is in the `transmission` group, and the folder and new files are group-writable, so finished torrents can be moved or deleted without sudo. The group takes effect after logging out and back in.
+
+`proton-natpmp` asks Proton for a forwarded port every 45 seconds, opens it in the namespace's firewall, and sets it as Transmission's peer port. The port can change when the tunnel reconnects.
+
+Useful checks:
+
+- `systemctl status proton proton-tunnel transmission proton-natpmp`
+- `sudo ip netns exec proton wg show` shows the tunnel.
+- `sudo ip netns exec proton curl https://ipinfo.io` should show a Proton address, not your own.
+- `journalctl -u proton-natpmp` shows the forwarded port.
+
 ## Gaming
 
-The desktop turns on `custom.games`. That installs Steam with Proton GE, Remote Play, and local network game transfers, along with r2modman and Prism Launcher. Xbox controllers work through the `xone` driver.
+The desktop turns on `custom.games`. That installs Steam with Proton GE, Remote Play, and local network game transfers, along with r2modman, Prism Launcher, and Lutris. Xbox controllers work through the `xone` driver.
 
 ## Waking up
 
