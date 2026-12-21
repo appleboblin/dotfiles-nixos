@@ -89,10 +89,11 @@ It also works the other way round. A Home Manager module can read system setting
 | `virtualisation.libvirtd.enable` | off     | Also sets up virt-manager, USB passthrough, the firewall, and the `libvirtd` group |
 | `virtualisation.docker.enable`   | off     | Also adds you to the `docker` group                                  |
 | `services.transmission.enable`   | off     | Also installs the desktop app and makes it open magnet links         |
+| `custom.transmission.vpn.enable` | off     | Runs Transmission only through Proton VPN, with a kill switch and port forwarding, and swaps the desktop app for Tremotesf (see [desktop.md](desktop.md#torrents-through-proton-vpn)) |
 | `services.tailscale.enable`      | on      | Accepts routes and keeps the local network reachable through an exit node |
 | `programs.localsend.enable`      | on      | Opens the firewall for LocalSend                                     |
 
-The desktop turns on `custom.games`. The laptop doesn't.
+The desktop turns on `custom.games`, Transmission, and `custom.transmission.vpn`. The laptop doesn't.
 
 ## Adding a host
 
