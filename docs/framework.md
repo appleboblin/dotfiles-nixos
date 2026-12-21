@@ -68,7 +68,7 @@ pCloud only runs when the laptop is on Wi-Fi and plugged in. `pcloud.nix` checks
 
 ## Fingerprint reader
 
-The fingerprint reader is enabled, and its service restarts a couple of seconds after every resume. Fingerprints are turned off for console login, the login screen, and `sudo`, so those always ask for your password.
+The fingerprint reader is enabled, and its service restarts a couple of seconds after every resume. Fingerprints are turned off for console login, the login screen, and every way to become root: `sudo`, `su`, `run0`, `pkexec`, and the graphical admin prompts. A fingerprint alone is never enough for those.
 
 ## SSH
 

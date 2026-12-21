@@ -149,7 +149,11 @@
       };
     };
 
-    resolved.enable = true;
+    resolved = {
+      enable = true;
+      # Any machine on the network can answer LLMNR lookups with a fake address
+      settings.Resolve.LLMNR = false;
+    };
 
     # fstrim
     fstrim = {
@@ -166,9 +170,12 @@
       services = {
         login = {
           enableGnomeKeyring = true;
-          u2fAuth = false;
+          u2f.enable = false;
         };
-        greetd.enableGnomeKeyring = true;
+        greetd = {
+          enableGnomeKeyring = true;
+          u2f.enable = false;
+        };
       };
     };
     pki.certificateFiles = [ ./keys/homelab-ca.crt ];

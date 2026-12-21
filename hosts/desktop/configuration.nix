@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   user,
@@ -90,12 +91,18 @@
   systemd.services.ollama.wantedBy = lib.mkForce [ ];
 
   # Allow only the Pi to reach port 11434. Use ONE of these.
+  # Tailscale accepts everything from its own interface before nixos-fw runs, so
+  # tailnet traffic to the port is dropped earlier, in mangle. The -D comes first
+  # because a firewall reload runs extraCommands again without extraStopCommands.
   # iptables firewall (NixOS default):
   networking.firewall.extraCommands = ''
     iptables -A nixos-fw -p tcp -s 192.168.88.2 --dport 11434 -j nixos-fw-accept
+    ip46tables -t mangle -D PREROUTING -i ${config.services.tailscale.interfaceName} -p tcp --dport 11434 -j DROP 2>/dev/null || true
+    ip46tables -t mangle -I PREROUTING -i ${config.services.tailscale.interfaceName} -p tcp --dport 11434 -j DROP
   '';
   networking.firewall.extraStopCommands = ''
     iptables -D nixos-fw -p tcp -s 192.168.88.2 --dport 11434 -j nixos-fw-accept || true
+    ip46tables -t mangle -D PREROUTING -i ${config.services.tailscale.interfaceName} -p tcp --dport 11434 -j DROP 2>/dev/null || true
   '';
   # nftables firewall (if networking.nftables.enable = true):
   # networking.firewall.extraInputRules = ''

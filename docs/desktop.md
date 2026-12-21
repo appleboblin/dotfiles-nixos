@@ -30,7 +30,7 @@ Noctalia handles idle in four steps.
 
 The AMD GPU is set up for ROCm, so compute apps can use it. `lact` is installed to manage the GPU, and `amdgpu_top` shows what it's doing.
 
-Ollama is installed with ROCm support, but it doesn't start at boot. Start it with `sudo systemctl start ollama`. It listens on port 11434, and the firewall only lets one machine on the local network reach it, `192.168.88.2`. Models stay loaded for 30 minutes after their last use. The context is capped at 16k tokens to leave some free video memory.
+Ollama is installed with ROCm support, but it doesn't start at boot. Start it with `sudo systemctl start ollama`. It listens on port 11434, and the firewall only lets one machine on the local network reach it, `192.168.88.2`. Devices on Tailscale can't reach it. Models stay loaded for 30 minutes after their last use. The context is capped at 16k tokens to leave some free video memory.
 
 ## Torrents through Proton VPN
 

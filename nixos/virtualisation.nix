@@ -27,16 +27,6 @@ in
         spice-gtk
       ];
 
-      networking.firewall = {
-        allowedTCPPorts = [ 16509 ]; # libvirt
-        allowedTCPPortRanges = [
-          {
-            from = 5900;
-            to = 5999;
-          } # SPICE
-        ];
-      };
-
       # virt-manager: connect to the system libvirt by default
       hm.dconf.settings."org/virt-manager/virt-manager/connections" = {
         autoconnect = [ "qemu:///system" ];
