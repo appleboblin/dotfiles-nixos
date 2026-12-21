@@ -100,6 +100,14 @@ The fingerprint reader is enabled, and its service restarts a couple of seconds 
 
 The laptop accepts SSH over Tailscale and from addresses in `192.168.88.0/24`, the home network. Port 22 is closed to everything else. The firewall rule only checks the source address, so it also lets in machines on any other network that happens to use `192.168.88.0/24`. Only key login is allowed, and root can't log in.
 
+## Snapshots
+
+Sanoid takes a ZFS snapshot of `/home` every hour and keeps it for a day, and keeps one a day for two weeks. The system itself isn't snapshotted, because the boot menu already lets you go back to an older generation.
+
+To get a file back, copy it out of `/home/.zfs/snapshot/`. Each folder there is one snapshot, named after the time it was taken, and holds the whole of `/home` as it was then. The `.zfs` folder doesn't show up in a listing, but you can open it by its path. `zfs list -t snapshot` lists the snapshots and how much space each one holds.
+
+A deleted file keeps using space until the last snapshot that holds it expires, so freeing space after deleting something big can take up to two weeks. To free it sooner, delete the snapshots with `sudo zfs destroy NIXROOT/home@<name>`.
+
 ## Display
 
 The built-in screen (`eDP-1`) runs at 2256×1504 and 60 Hz with no scaling. It has workspaces 1 to 9 plus `stuff`. Fonts are set larger on this host: GTK uses 21, foot uses 17, and Zed uses 20 for the interface and 21 for code.

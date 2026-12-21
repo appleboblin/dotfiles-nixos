@@ -52,6 +52,20 @@
   services = {
     fwupd.enable = true;
 
+    # Snapshots of /home so deleted or broken files can be restored:
+    # hourly ones kept for a day and daily ones kept for two weeks
+    sanoid = {
+      enable = true;
+      datasets."NIXROOT/home" = {
+        autosnap = true;
+        autoprune = true;
+        hourly = 24;
+        daily = 14;
+        monthly = 0;
+        yearly = 0;
+      };
+    };
+
     libinput.enable = true;
     libinput.touchpad.disableWhileTyping = lib.mkForce true;
     hardware.bolt.enable = true;
