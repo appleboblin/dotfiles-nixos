@@ -49,7 +49,7 @@ home-manager/         user config shared by every host
   themes/               Catppuccin, GTK, and Qt
 hosts/
   desktop/              the desktop
-  framework/            both Framework boards, plus amd.nix and intel.nix
+  framework/            both Framework boards, plus amd.nix and intel.nix; secure-boot.nix is AMD only
 templates/            dev environments for the init command
 pkgs/                 programs built from this repo: umbriel-tools (Rust)
 .github/workflows/    CI (see ci.md)

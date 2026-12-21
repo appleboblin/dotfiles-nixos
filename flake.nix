@@ -13,6 +13,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Secure Boot
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Desktop environment
     catppuccin.url = "github:catppuccin/nix";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
