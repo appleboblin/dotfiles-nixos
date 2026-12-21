@@ -9,6 +9,7 @@
     home.packages = with pkgs; [
       r2modman
       prismlauncher
+      lutris
     ];
   };
 }
