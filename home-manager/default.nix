@@ -33,6 +33,7 @@
 
       # Other
       vesktop
+      fluxer-bin
       filezilla
       inkscape
       remmina
