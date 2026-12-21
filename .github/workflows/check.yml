@@ -9,8 +9,8 @@ jobs:
   fmt:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: DeterminateSystems/determinate-nix-action@v3
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: DeterminateSystems/determinate-nix-action@cd3e3d6d91e9e7ba9b416a3ad5e5ea1fbc2c072f # v3.25.0
       - run: nix fmt -- --ci
 
   # Docs-only pull requests skip the builds. The build jobs still run and pass,
@@ -21,7 +21,7 @@ jobs:
     outputs:
       build: ${{ steps.diff.outputs.build }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
       - id: diff
@@ -55,14 +55,14 @@ jobs:
       - if: needs.changes.outputs.build != 'true'
         run: echo "Only documentation changed, nothing to build."
       - if: needs.changes.outputs.build == 'true'
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - if: needs.changes.outputs.build == 'true'
         uses: wimpysworld/nothing-but-nix@b2574ec1cf1462bee0a34de0fb6ff11ad3c43cb2 # v12
         with:
           hatchet-protocol: rampage
           witness-carnage: true
       - if: needs.changes.outputs.build == 'true'
-        uses: DeterminateSystems/determinate-nix-action@v3
+        uses: DeterminateSystems/determinate-nix-action@cd3e3d6d91e9e7ba9b416a3ad5e5ea1fbc2c072f # v3.25.0
         with:
           extra-conf: |
             extra-substituters = https://noctalia.cachix.org https://umbriel.cachix.org https://catppuccin.cachix.org

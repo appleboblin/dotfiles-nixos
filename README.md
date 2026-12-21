@@ -43,7 +43,7 @@ Boot a NixOS live ISO and run this in a terminal. On the minimal ISO, run it fro
 sh <(curl -L https://raw.githubusercontent.com/appleboblin/dotfiles-nixos/refs/heads/main/install.sh)
 ```
 
-The script asks which disk to use. It creates a 1 GB boot partition called `NIXBOOT` and uses the rest for a ZFS pool called `NIXROOT`, with one dataset for `/` and one for `/home`. It asks whether to encrypt the pool, then asks for the flake URL, the host, and the git revision. After `nixos-install` finishes, it asks you to set a login password. If you skip that, the password is `password` until you change it with `passwd`.
+The script asks which disk to use. It creates a 1 GB boot partition called `NIXBOOT` and uses the rest for a ZFS pool called `NIXROOT`, with one dataset for `/` and one for `/home`. It asks whether to encrypt the pool, then asks for the flake URL, the host, and the git revision. After `nixos-install` finishes, it asks you to set a login password, and keeps asking until you do. If you stop the script there, the password is `password` until you change it with `passwd`.
 
 Your answer about encryption has to match the host config. The Framework expects an encrypted pool and the desktop expects an unencrypted one. The setting is `boot.zfs.requestEncryptionCredentials`.
 
@@ -65,7 +65,7 @@ To install a machine that isn't in the flake yet, see [Adding a host](docs/layou
 
 A flake can only see files that git tracks. `rebuild` stages everything for you, but if you run `nix build` yourself, `git add` new files first.
 
-CI updates `flake.lock` every Monday and merges it once every host builds. Use `update` to get it instead of running `nix flake update` yourself. [CI and updates](docs/ci.md) has the details.
+Every Monday, CI opens a pull request that updates `flake.lock`. Once you've merged it, use `update` to get it instead of running `nix flake update` yourself. [CI and updates](docs/ci.md) has the details.
 
 ## After installing
 
