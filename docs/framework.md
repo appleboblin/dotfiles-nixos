@@ -29,7 +29,7 @@ A few things happen along the way:
 - If you unplug the display during extend or mirror, the laptop goes back to off by itself.
 - If more than one external display is connected, it uses the first one by name, so `DP-1` comes before `DP-2`. It stays on that display until you go back to off.
 - The laptop screen is 3:2, so mirroring to a 16:9 display leaves black bars on the left and right. Use extend if you want to fill the external screen.
-- Apps that block screen capture, like Proton Pass, Vesktop, and Element, don't show up in the mirror or the preview. You see whatever is behind them instead.
+- Apps that block screen capture, like Proton Pass, Vesktop, Fluxer, and Element, don't show up in the mirror or the preview. You see whatever is behind them instead.
 
 You can also use the `present` command in a terminal:
 
