@@ -24,6 +24,8 @@ Before merging, look at what changed in the smaller inputs, such as Noctalia, Um
 
 Every action in the workflows is pinned to a commit hash, because a tag can be moved to different code later. The comment after the hash says which version it is.
 
+Dependabot keeps those pins up to date, using `.github/dependabot.yml`. Once a month it opens one pull request that moves every outdated action to its newest release, with the new hash and version comment. It doesn't merge by itself either. Check the release notes of each action before merging, since the workflows run that code.
+
 The workflow uses a personal token stored as `GH_TOKEN_FOR_UPDATES`. Pull requests opened with GitHub's default token don't start other workflows, so the builds would never run without it.
 
 ## Rules on main
