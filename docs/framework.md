@@ -108,6 +108,10 @@ To get a file back, copy it out of `/home/.zfs/snapshot/`. Each folder there is 
 
 A deleted file keeps using space until the last snapshot that holds it expires, so freeing space after deleting something big can take up to two weeks. To free it sooner, delete the snapshots with `sudo zfs destroy NIXROOT/home@<name>`.
 
+## Disk alerts
+
+The laptop shows a notification when the disk has a problem or space runs low. [Disk alerts](layout.md#disk-alerts) explains what it checks and how to test it.
+
 ## Display
 
 The built-in screen (`eDP-1`) runs at 2256×1504 and 60 Hz with no scaling. It has workspaces 1 to 9 plus `stuff`. Fonts are set larger on this host: GTK uses 21, foot uses 17, and Zed uses 20 for the interface and 21 for code.

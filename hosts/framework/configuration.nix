@@ -36,6 +36,7 @@
   ];
 
   custom.games.enable = false;
+  custom.diskAlerts.enable = true;
 
   # sudo powertop --auto-tune
   powerManagement.powertop.enable = true;
