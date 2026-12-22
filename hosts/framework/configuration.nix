@@ -43,6 +43,12 @@
   services = {
     fwupd.enable = true;
 
+    # The defaults, 5 and 2, leave too little time for a clean shutdown
+    upower = {
+      percentageCritical = 10;
+      percentageAction = 5;
+    };
+
     # Snapshots of /home so deleted or broken files can be restored:
     # hourly ones kept for a day and daily ones kept for two weeks
     sanoid = {

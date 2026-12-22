@@ -49,7 +49,11 @@ The power button locks the screen instead of shutting down.
 
 When idle, Noctalia locks the screen after 5 minutes, turns it off after 10, and suspends after 15.
 
-`low-battery-shutdown.nix` protects the battery during sleep. Before the laptop suspends, it sets an alarm to wake it every 30 minutes. If it wakes with the lid closed, on battery, and below 20%, it shuts down. Otherwise it goes back to sleep. Opening the lid wakes it up normally.
+`low-battery-shutdown.nix` protects the battery during sleep. Before the laptop suspends, it sets an alarm to wake up and check the battery. If the laptop is on battery and below 20%, it shuts down. Otherwise it goes back to sleep. This works with the lid open or closed. If the lid is open, the screen may light up for a few seconds during a check. Opening the lid, or pressing a key while it's open, wakes the laptop normally.
+
+The more charge there is, the longer the laptop sleeps between checks. It waits 15 minutes for each percent above 20%, but never less than 30 minutes or more than 4 hours. At 36% or more it checks every 4 hours, and at 30% it waits two and a half hours.
+
+While the laptop is awake, UPower treats 10% as critical and shuts it down at 5%.
 
 `powertop --auto-tune` runs at boot. You can change the power profile from Noctalia's control center.
 
