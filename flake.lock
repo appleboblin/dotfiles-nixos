@@ -188,6 +188,22 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
       }
     },
+    "nixpkgs-master": {
+      "locked": {
+        "lastModified": 1797898954,
+        "narHash": "sha256-JB1Eae7vxqYWcU/ym9jNTw9WdIxtpXl/DkwOxrZy1sg=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "524a3ffb0e132d7b2761306a053e4f6862303312",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "master",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1797460341,
@@ -346,6 +362,7 @@
         "luciole": "luciole",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",
+        "nixpkgs-master": "nixpkgs-master",
         "nixvim": "nixvim",
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",

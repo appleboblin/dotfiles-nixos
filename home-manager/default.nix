@@ -1,9 +1,17 @@
 {
   config,
+  inputs,
   pkgs,
   user,
   ...
 }:
+let
+  # Claude Code updates faster than nixos-unstable, so take it from master
+  pkgsMaster = import inputs.nixpkgs-master {
+    inherit (pkgs.stdenv.hostPlatform) system;
+    config.allowUnfreePredicate = pkg: pkgs.lib.getName pkg == "claude-code";
+  };
+in
 {
   imports = [
     ./graphical
@@ -54,7 +62,7 @@
       prettypst
       winbox
       wakeonlan
-      claude-code
+      pkgsMaster.claude-code
       opencode
       bun
       (symlinkJoin {

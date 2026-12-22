@@ -22,6 +22,8 @@ Every Monday at 07:37 UTC, this workflow updates `flake.lock` and opens a pull r
 
 Before merging, look at what changed in the smaller inputs, such as Noctalia, Umbriel, and VPN-Confinement. Waiting a few days also gives people time to notice a bad release. After merging, run `update` on each machine.
 
+The same pull request also moves `nixpkgs-master`, a second copy of nixpkgs that follows the `master` branch. Claude Code comes from it, because new versions reach `master` days before `nixos-unstable`. Nothing else should use it. To get a Claude Code release before the Monday update, run `nix flake update nixpkgs-master` and then `rebuild`.
+
 Every action in the workflows is pinned to a commit hash, because a tag can be moved to different code later. The comment after the hash says which version it is.
 
 The workflow uses a personal token stored as `GH_TOKEN_FOR_UPDATES`. Pull requests opened with GitHub's default token don't start other workflows, so the builds would never run without it.
