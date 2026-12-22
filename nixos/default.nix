@@ -70,9 +70,7 @@
 
   catppuccin.autoEnable = true;
   # Set your time zone.
-  # time.timeZone = "Asia/Taipei";
   time.timeZone = "America/Los_Angeles";
-  # time.timeZone = "Pacific/Tahiti";
   services = {
     accounts-daemon.enable = true;
     # https://discourse.nixos.org/t/timezones-how-to-setup-on-a-laptop/33853/8
