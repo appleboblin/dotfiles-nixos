@@ -36,6 +36,7 @@ nixos/                system config shared by every host
   default.nix           nix settings, language and input method, the user, SSH, and packages
   boot.nix              the boot loader and zram settings
   zfs.nix               the ZFS datasets and boot partition
+  disk-alerts.nix       the custom.diskAlerts option, with its script in disk-alerts.sh
   noctalia.nix          Noctalia, its login screen, Umbriel, and their binary caches
   games.nix             the custom.games option
   virtualisation.nix    extras for libvirtd and docker
@@ -86,6 +87,7 @@ It also works the other way round. A Home Manager module can read system setting
 | Option                           | Default | What turning it on does                                              |
 | -------------------------------- | ------- | -------------------------------------------------------------------- |
 | `custom.games.enable`            | off     | Installs Steam with Proton GE, plus r2modman, Prism Launcher and Lutris |
+| `custom.diskAlerts.enable`       | off     | Shows a notification when a disk has a problem or space runs low (see [Disk alerts](#disk-alerts)) |
 | `virtualisation.libvirtd.enable` | off     | Also sets up virt-manager, USB passthrough, and the `libvirtd` group |
 | `virtualisation.docker.enable`   | off     | Also adds you to the `docker` group                                  |
 | `services.transmission.enable`   | off     | Also installs the desktop app and makes it open magnet links         |
@@ -93,7 +95,19 @@ It also works the other way round. A Home Manager module can read system setting
 | `services.tailscale.enable`      | on      | Accepts routes and keeps the local network reachable through an exit node |
 | `programs.localsend.enable`      | on      | Opens the firewall for LocalSend                                     |
 
-The desktop turns on `custom.games` and `custom.transmission.vpn`. The laptop doesn't. Transmission itself is off on both, and the VPN option does nothing until you [turn Transmission on](desktop.md#torrents-through-proton-vpn).
+The desktop turns on `custom.games` and `custom.transmission.vpn`. The laptop doesn't. Transmission itself is off on both, and the VPN option does nothing until you [turn Transmission on](desktop.md#torrents-through-proton-vpn). The laptop turns on `custom.diskAlerts`, and the desktop doesn't yet.
+
+### Disk alerts
+
+With `custom.diskAlerts.enable = true;` in a host's `configuration.nix`, the machine checks its disks 5 minutes after it starts and then every hour. It shows a notification when:
+
+- a ZFS pool or `/boot` is 85% full, and again at 95%. Set `custom.diskAlerts.spaceThreshold` to change the first number for that host.
+- ZFS finds a problem with a pool, such as errors or a missing disk.
+- a disk reports through SMART that it's failing.
+
+Each problem notifies once, then once a day until it's fixed. If you aren't logged in, the notification waits for the first check after you log in. Notifications only appear on the machine itself, so a machine without a desktop would need another way to send them.
+
+Run `sudo disk-alerts test` to show a test notification. `sudo systemctl start disk-alerts` runs the check right away, and `journalctl -u disk-alerts` shows what it found.
 
 ## Adding a host
 

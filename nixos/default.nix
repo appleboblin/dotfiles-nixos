@@ -10,6 +10,7 @@
 {
   imports = [
     ./boot.nix
+    ./disk-alerts.nix
     ./fonts.nix
     ./games.nix
     ./localsend.nix
