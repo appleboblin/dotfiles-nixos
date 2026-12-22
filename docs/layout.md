@@ -93,7 +93,7 @@ It also works the other way round. A Home Manager module can read system setting
 | `services.tailscale.enable`      | on      | Accepts routes and keeps the local network reachable through an exit node |
 | `programs.localsend.enable`      | on      | Opens the firewall for LocalSend                                     |
 
-The desktop turns on `custom.games`, Transmission, and `custom.transmission.vpn`. The laptop doesn't.
+The desktop turns on `custom.games` and `custom.transmission.vpn`. The laptop doesn't. Transmission itself is off on both, and the VPN option does nothing until you [turn Transmission on](desktop.md#torrents-through-proton-vpn).
 
 ## Adding a host
 
