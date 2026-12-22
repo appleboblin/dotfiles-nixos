@@ -46,7 +46,7 @@ home-manager/         user config shared by every host
   graphical/            Noctalia and Umbriel settings, keybinds, and window rules
   programs/             one file per app
   shell/                fish, aliases, starship, and direnv
-  themes/               Catppuccin, GTK, and Qt
+  themes/               Catppuccin, GTK, Qt, and the Fluxer and Vesktop themes
 hosts/
   desktop/              the desktop
   framework/            both Framework boards, plus amd.nix and intel.nix; secure-boot.nix is AMD only

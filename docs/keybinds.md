@@ -16,6 +16,7 @@ The direction keys are Y, H, A, and E, for left, down, up, and right. On the lap
 | `Mod+V`                | Opens clipboard history                                |
 | `Mod+S`                | Jumps to Spotify, starting it if needed. Press again to jump back. |
 | `Mod+I`                | Jumps to Vesktop, starting it if needed. Press again to jump back. |
+| `Mod+,`                | Jumps to Fluxer, starting it if needed. Press again to jump back. |
 | `Mod+T`                | Shows or hides the scratchpad terminal                 |
 | `Mod+Shift+T`          | Moves the current window into or out of the scratchpad |
 | `Mod+Ctrl+T`           | Switches to the next window in the scratchpad          |
@@ -79,7 +80,7 @@ Focus follows the mouse straight away, but a hovered window only comes to the fr
 | `Mod+0`                     | Go to the `stuff` workspace           |
 | `Mod+Shift+0`               | Move the column to `stuff`            |
 
-Vesktop, Element, and Spotify always open on `stuff`. They open maximized and don't steal focus.
+Vesktop, Fluxer, Element, and Spotify always open on `stuff`. They open maximized and don't steal focus.
 
 ### When shortcuts stop working
 

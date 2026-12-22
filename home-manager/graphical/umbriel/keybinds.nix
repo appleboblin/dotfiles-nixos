@@ -68,6 +68,7 @@ in
     # apps
     "Mod+S" = once "spawn umbriel-toggle-app spotify spotify";
     "Mod+I" = once "spawn umbriel-toggle-app vesktop vesktop";
+    "Mod+Comma" = once "spawn umbriel-toggle-app app.fluxer.FluxerDesktop fluxer-bin";
 
     # windows
     "Mod+Q" = once "window-close";

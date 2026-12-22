@@ -83,3 +83,13 @@ Every Monday, CI opens a pull request that updates `flake.lock`. Once you've mer
 
 1. Log in and pick the sync folder.
 2. If you need the encrypted folders, set up Cryptomator to unlock them.
+
+### Fluxer
+
+1. Open Fluxer's settings, go to the themes page, and link the file `~/.config/fluxer/themes/catppuccin.theme.css`. Home Manager keeps that file up to date, so this only has to be done once.
+2. Keep Fluxer on a dark theme. The Catppuccin theme leaves the light theme alone.
+
+### Vesktop
+
+1. Open Vesktop's settings, go to Themes, and turn on `catppuccin-macchiato-pink.theme.css` under local themes. Home Manager keeps the file in `~/.config/vesktop/themes/` up to date.
+2. Remove the online Catppuccin link if one is there, so the theme isn't loaded twice.

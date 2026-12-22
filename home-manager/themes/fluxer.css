@@ -1,0 +1,227 @@
+/*
+ * Catppuccin Macchiato with a pink accent, for Fluxer.
+ *
+ * Fluxer draws its interface from CSS variables, so this only sets those.
+ * It covers the dark themes (dark, dark legacy and coal); the light theme
+ * is left alone. !important lets these win over Fluxer's own theme rules
+ * and any colors a server sets for its instance.
+ *
+ * Linked to ~/.config/fluxer/themes/catppuccin.theme.css by ./fluxer.nix.
+ * The colors are written out here, so changing the flavor or accent in
+ * ./catppuccin.nix doesn't change them.
+ */
+
+:root,
+.theme-dark,
+.theme-dark_legacy,
+.theme-coal {
+  /* Palette: https://catppuccin.com/palette (Macchiato) */
+  --ctp-rosewater: #f4dbd6;
+  --ctp-flamingo: #f0c6c6;
+  --ctp-pink: #f5bde6;
+  --ctp-mauve: #c6a0f6;
+  --ctp-red: #ed8796;
+  --ctp-maroon: #ee99a0;
+  --ctp-peach: #f5a97f;
+  --ctp-yellow: #eed49f;
+  --ctp-green: #a6da95;
+  --ctp-teal: #8bd5ca;
+  --ctp-sky: #91d7e3;
+  --ctp-sapphire: #7dc4e4;
+  --ctp-blue: #8aadf4;
+  --ctp-lavender: #b7bdf8;
+  --ctp-text: #cad3f5;
+  --ctp-subtext1: #b8c0e0;
+  --ctp-subtext0: #a5adcb;
+  --ctp-overlay2: #939ab7;
+  --ctp-overlay1: #8087a2;
+  --ctp-overlay0: #6e738d;
+  --ctp-surface2: #5b6078;
+  --ctp-surface1: #494d64;
+  --ctp-surface0: #363a4f;
+  --ctp-base: #24273a;
+  --ctp-mantle: #1e2030;
+  --ctp-crust: #181926;
+  --ctp-accent: var(--ctp-pink);
+
+  /* Backgrounds, darkest first */
+  --background-primary: var(--ctp-crust) !important;
+  --background-secondary: var(--ctp-mantle) !important;
+  --background-secondary-lighter: color-mix(in srgb, var(--ctp-mantle) 50%, var(--ctp-base)) !important;
+  --background-secondary-alt: var(--ctp-base) !important;
+  --background-channel-header: var(--ctp-base) !important;
+  --guild-list-foreground: var(--ctp-base) !important;
+  --background-textarea: color-mix(in srgb, var(--ctp-base) 50%, var(--ctp-surface0)) !important;
+  --background-tertiary: var(--ctp-surface0) !important;
+  --background-header-primary: var(--ctp-surface0) !important;
+  --background-header-secondary: var(--ctp-surface0) !important;
+  --background-header-primary-hover: var(--ctp-surface1) !important;
+
+  --background-modifier-hover: color-mix(in srgb, var(--ctp-overlay2) 8%, transparent) !important;
+  --background-modifier-selected: color-mix(in srgb, var(--ctp-overlay2) 16%, transparent) !important;
+  --background-modifier-accent: color-mix(in srgb, var(--ctp-subtext0) 15%, transparent) !important;
+  --background-modifier-accent-focus: color-mix(in srgb, var(--ctp-subtext0) 22%, transparent) !important;
+
+  /* Text */
+  --text-primary: var(--ctp-text) !important;
+  --text-chat: var(--ctp-text) !important;
+  --text-secondary: var(--ctp-subtext1) !important;
+  --text-primary-muted: var(--ctp-subtext0) !important;
+  --text-chat-muted: var(--ctp-subtext0) !important;
+  --text-tertiary: var(--ctp-overlay2) !important;
+  --text-tertiary-muted: var(--ctp-overlay1) !important;
+  --text-tertiary-secondary: var(--ctp-overlay1) !important;
+  --text-link: var(--ctp-blue) !important;
+  --text-warning: var(--ctp-yellow) !important;
+  --text-on-dark: var(--ctp-text) !important;
+  --text-selection: color-mix(in srgb, var(--ctp-accent) 30%, transparent) !important;
+
+  /* Accent. Pink is light, so text on it is dark. */
+  --brand-primary: var(--ctp-accent) !important;
+  --brand-secondary: color-mix(in srgb, var(--ctp-accent) 80%, var(--ctp-crust)) !important;
+  --brand-primary-light: color-mix(in srgb, var(--ctp-accent) 60%, var(--ctp-rosewater)) !important;
+  --brand-primary-fill: var(--ctp-crust) !important;
+  --brand-primary-light-fill: var(--ctp-crust) !important;
+  --brand-primary-shade: var(--ctp-crust) !important;
+  --brand-primary-foreground: var(--ctp-accent) !important;
+  --brand-tint: color-mix(in srgb, var(--ctp-accent) 30%, var(--ctp-mantle)) !important;
+  --brand-tint-hover: color-mix(in srgb, var(--ctp-accent) 42%, var(--ctp-mantle)) !important;
+  --brand-tint-border: var(--ctp-accent) !important;
+  --text-on-brand-primary: var(--ctp-crust) !important;
+  --text-on-brand-primary-light: var(--ctp-crust) !important;
+  --text-on-brand-tint: var(--ctp-text) !important;
+  --accent-primary: var(--ctp-accent) !important;
+  --accent-purple: var(--ctp-mauve) !important;
+  --accent-info: var(--ctp-blue) !important;
+
+  /* Status */
+  --status-online: var(--ctp-green) !important;
+  --status-idle: var(--ctp-yellow) !important;
+  --status-dnd: var(--ctp-red) !important;
+  --status-offline: var(--ctp-overlay1) !important;
+  --status-danger: var(--ctp-red) !important;
+  --status-warning: var(--ctp-yellow) !important;
+
+  /* Buttons */
+  --button-primary-fill: var(--ctp-accent) !important;
+  --button-primary-active-fill: color-mix(in srgb, var(--ctp-accent) 85%, var(--ctp-crust)) !important;
+  --button-primary-text: var(--ctp-crust) !important;
+  --button-secondary-fill: var(--ctp-surface0) !important;
+  --button-secondary-active-fill: var(--ctp-surface1) !important;
+  --button-secondary-text: var(--ctp-text) !important;
+  --button-danger-fill: var(--ctp-red) !important;
+  --button-danger-active-fill: color-mix(in srgb, var(--ctp-red) 85%, var(--ctp-crust)) !important;
+  --button-danger-text: var(--ctp-crust) !important;
+  --button-danger-outline-border: 1px solid var(--ctp-red) !important;
+  --button-danger-outline-text: var(--ctp-red) !important;
+  --button-danger-outline-active-fill: color-mix(in srgb, var(--ctp-red) 20%, transparent) !important;
+  --button-ghost-text: var(--ctp-text) !important;
+  --button-inverted-fill: var(--ctp-text) !important;
+  --button-inverted-text: var(--ctp-crust) !important;
+  --button-outline-border: 1px solid var(--ctp-surface2) !important;
+  --button-outline-text: var(--ctp-text) !important;
+  --button-outline-active-fill: var(--ctp-surface0) !important;
+  --button-outline-active-border: 1px solid var(--ctp-overlay0) !important;
+
+  --control-button-normal-text: var(--ctp-subtext0) !important;
+  --control-button-hover-bg: var(--ctp-surface0) !important;
+  --control-button-hover-text: var(--ctp-text) !important;
+  --control-button-active-bg: var(--ctp-surface1) !important;
+  --control-button-active-text: var(--ctp-text) !important;
+  --control-button-danger-text: var(--ctp-red) !important;
+  --control-button-danger-hover-bg: color-mix(in srgb, var(--ctp-red) 20%, var(--ctp-base)) !important;
+
+  --interactive-muted: var(--ctp-overlay0) !important;
+  --interactive-active: var(--ctp-text) !important;
+
+  /* Panels, borders and scrollbars */
+  --panel-control-bg: var(--ctp-mantle) !important;
+  --panel-control-border: color-mix(in srgb, var(--ctp-overlay0) 45%, transparent) !important;
+  --panel-control-divider: color-mix(in srgb, var(--ctp-overlay0) 35%, transparent) !important;
+  --border-color: color-mix(in srgb, var(--ctp-overlay0) 35%, transparent) !important;
+  --border-color-hover: color-mix(in srgb, var(--ctp-overlay0) 50%, transparent) !important;
+  --border-color-focus: color-mix(in srgb, var(--ctp-accent) 45%, transparent) !important;
+  --scrollbar-thumb-bg: var(--ctp-surface1) !important;
+  --scrollbar-thumb-bg-hover: var(--ctp-surface2) !important;
+
+  /* Mentions and other markup */
+  --markup-mention-text: var(--ctp-accent) !important;
+  --markup-mention-fill: color-mix(in srgb, var(--ctp-accent) 20%, transparent) !important;
+  --markup-mention-border: color-mix(in srgb, var(--ctp-accent) 30%, transparent) !important;
+  --markup-everyone-text: var(--ctp-mauve) !important;
+  --markup-everyone-fill: color-mix(in srgb, var(--ctp-mauve) 18%, transparent) !important;
+  --markup-everyone-border: color-mix(in srgb, var(--ctp-mauve) 30%, transparent) !important;
+  --markup-here-text: var(--ctp-yellow) !important;
+  --markup-here-fill: color-mix(in srgb, var(--ctp-yellow) 18%, transparent) !important;
+  --markup-here-border: color-mix(in srgb, var(--ctp-yellow) 30%, transparent) !important;
+
+  --alert-note-color: var(--ctp-blue) !important;
+  --alert-tip-color: var(--ctp-green) !important;
+  --alert-important-color: var(--ctp-mauve) !important;
+  --alert-warning-color: var(--ctp-yellow) !important;
+  --alert-caution-color: var(--ctp-red) !important;
+
+  /* Code */
+  --code-text: color-mix(in srgb, var(--ctp-text) 80%, var(--ctp-accent)) !important;
+  --text-code: var(--code-text) !important;
+  --code-inline-bg: var(--ctp-surface0) !important;
+  --bg-code: var(--code-inline-bg) !important;
+  --code-block-bg: var(--ctp-mantle) !important;
+  --bg-code-block: var(--code-block-bg) !important;
+  --code-block-border: var(--ctp-surface0) !important;
+
+  /* ANSI colors in code blocks */
+  --ansi-fg-black: var(--ctp-surface1) !important;
+  --ansi-fg-red: var(--ctp-red) !important;
+  --ansi-fg-green: var(--ctp-green) !important;
+  --ansi-fg-yellow: var(--ctp-yellow) !important;
+  --ansi-fg-blue: var(--ctp-blue) !important;
+  --ansi-fg-magenta: var(--ctp-pink) !important;
+  --ansi-fg-cyan: var(--ctp-teal) !important;
+  --ansi-fg-white: var(--ctp-subtext1) !important;
+  --ansi-fg-bright-black: var(--ctp-surface2) !important;
+  --ansi-fg-bright-red: var(--ctp-red) !important;
+  --ansi-fg-bright-green: var(--ctp-green) !important;
+  --ansi-fg-bright-yellow: var(--ctp-yellow) !important;
+  --ansi-fg-bright-blue: var(--ctp-blue) !important;
+  --ansi-fg-bright-magenta: var(--ctp-pink) !important;
+  --ansi-fg-bright-cyan: var(--ctp-teal) !important;
+  --ansi-fg-bright-white: var(--ctp-subtext0) !important;
+  --ansi-bg-black: var(--ctp-surface1) !important;
+  --ansi-bg-red: var(--ctp-red) !important;
+  --ansi-bg-green: var(--ctp-green) !important;
+  --ansi-bg-yellow: var(--ctp-yellow) !important;
+  --ansi-bg-blue: var(--ctp-blue) !important;
+  --ansi-bg-magenta: var(--ctp-pink) !important;
+  --ansi-bg-cyan: var(--ctp-teal) !important;
+  --ansi-bg-white: var(--ctp-subtext1) !important;
+  --ansi-bg-bright-black: var(--ctp-surface2) !important;
+  --ansi-bg-bright-red: var(--ctp-red) !important;
+  --ansi-bg-bright-green: var(--ctp-green) !important;
+  --ansi-bg-bright-yellow: var(--ctp-yellow) !important;
+  --ansi-bg-bright-blue: var(--ctp-blue) !important;
+  --ansi-bg-bright-magenta: var(--ctp-pink) !important;
+  --ansi-bg-bright-cyan: var(--ctp-teal) !important;
+  --ansi-bg-bright-white: var(--ctp-subtext0) !important;
+
+  /* The desktop app's title bar, tab strip and overlays */
+  --rail-titlebar: var(--ctp-crust) !important;
+  --rail-background: var(--ctp-crust) !important;
+  --rail-text: var(--ctp-text) !important;
+  --rail-muted: var(--ctp-subtext0) !important;
+  --rail-badge-surface: var(--ctp-surface1) !important;
+  --rail-fallback-avatar: var(--ctp-surface0) !important;
+  --rail-hint-background: var(--ctp-surface0) !important;
+  --rail-accent-line: var(--ctp-accent) !important;
+  --rail-voice: var(--ctp-green) !important;
+  --rail-voice-background: color-mix(in srgb, var(--ctp-green) 16%, transparent) !important;
+  --strip-background: var(--ctp-crust) !important;
+  --strip-text: var(--ctp-text) !important;
+  --strip-text-secondary: var(--ctp-subtext1) !important;
+  --strip-muted: var(--ctp-subtext0) !important;
+  --strip-online: var(--ctp-green) !important;
+  --overlay-surface: var(--ctp-surface0) !important;
+  --overlay-text: var(--ctp-text) !important;
+  --overlay-tertiary: var(--ctp-overlay2) !important;
+  --overlay-danger: var(--ctp-red) !important;
+}

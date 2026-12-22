@@ -23,6 +23,7 @@
       match.app_id = [
         "Proton Pass"
         "vesktop"
+        "^app\\.fluxer\\.FluxerDesktop$"
         "^element-desktop$"
       ];
       block_capture = true;
@@ -30,6 +31,7 @@
     {
       match.app_id = [
         "vesktop"
+        "^app\\.fluxer\\.FluxerDesktop$"
         "^element-desktop$"
         "spotify"
       ];
