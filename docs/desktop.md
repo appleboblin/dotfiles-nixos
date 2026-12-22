@@ -34,9 +34,11 @@ Ollama is installed with ROCm support, but it doesn't start at boot. Start it wi
 
 ## Torrents through Proton VPN
 
-The desktop runs Transmission as a system service, and `custom.transmission.vpn.enable` keeps it inside a network namespace called `proton` (set up by [VPN-Confinement](https://github.com/Maroka-chan/VPN-Confinement)). The only way out of that namespace is a WireGuard tunnel to Proton, so if the tunnel goes down Transmission has no internet at all. That's the kill switch. The rest of the system doesn't use the VPN.
+Transmission is off by default and only gets turned on when it's needed. While it's off, the VPN tunnel, the port forwarding, and Tremotesf are off too. To turn it on, set `services.transmission.enable` to `true` in `hosts/desktop/configuration.nix` and run `rebuild`. Set it back to `false` when you're done. Downloads stay on the disk after that, so move or delete the ones you don't need.
 
-To set it up:
+When it's on, Transmission runs as a system service, and `custom.transmission.vpn.enable` keeps it inside a network namespace called `proton` (set up by [VPN-Confinement](https://github.com/Maroka-chan/VPN-Confinement)). The only way out of that namespace is a WireGuard tunnel to Proton, so if the tunnel goes down Transmission has no internet at all. That's the kill switch. The rest of the system doesn't use the VPN.
+
+To set it up, do this once before turning it on:
 
 1. On the Proton website, create a WireGuard config for a **P2P** server with **NAT-PMP (port forwarding)** turned on.
 2. Add `PersistentKeepalive = 25` to its `[Peer]` section, so the tunnel stays up for incoming peers.
