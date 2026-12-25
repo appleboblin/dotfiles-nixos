@@ -72,6 +72,7 @@ Waking from USB is set per device in `udev.extraRules`. Two devices are allowed 
 ## Differences from the laptop
 
 - SSH also works from any local network. The laptop only accepts it over Tailscale.
+- It always reaches `192.168.88.0/24` directly, even while Tailscale is on. `ip route get 192.168.88.2` should show `dev enp5s0`. The laptop needs Tailscale's routes to reach that network from elsewhere, so it doesn't have this.
 - Bluetooth turns on at boot, with experimental features and fast connect enabled.
 - The ZFS pool isn't encrypted.
 - EasyEffects runs for audio processing.

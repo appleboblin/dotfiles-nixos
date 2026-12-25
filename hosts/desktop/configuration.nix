@@ -141,6 +141,14 @@
   #   ip saddr 192.168.88.2 tcp dport 11434 accept
   # '';
 
+  # Reach the LAN directly, even while Tailscale is on. The Pi advertises its own LAN
+  # address, and Tailscale's rules (5210 to 5270) come before the main table, so
+  # replies to the Pi would leave through Tailscale and get lost.
+  networking.localCommands = ''
+    ip rule del to 192.168.88.0/24 priority 5200 lookup main 2>/dev/null || true
+    ip rule add to 192.168.88.0/24 priority 5200 lookup main
+  '';
+
   custom.games.enable = true;
   # Transmission only goes out through Proton VPN (see docs/desktop.md)
   custom.transmission.vpn.enable = true;
