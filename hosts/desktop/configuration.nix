@@ -79,7 +79,7 @@
   services.ollama = {
     enable = true;
     package = pkgs.ollama-rocm; # replaces the removed `acceleration = "rocm"`
-    host = "0.0.0.0";
+    host = "127.0.0.1"; # the Pi comes in through ollama-on-demand
     port = 11434;
     environmentVariables = {
       OLLAMA_KEEP_ALIVE = "30m"; # keep the model loaded between photos
@@ -87,8 +87,40 @@
     };
   };
 
-  # Installed, but not started at boot
-  systemd.services.ollama.wantedBy = lib.mkForce [ ];
+  # Not started at boot. The first request to 192.168.88.3:11434 starts it, and it
+  # stops after 30 minutes without one. Requests to 127.0.0.1 don't start it or keep
+  # it running, because every open OpenCode asks there for the model list all day.
+  systemd.sockets.ollama-on-demand = {
+    wantedBy = [ "sockets.target" ];
+    listenStreams = [ "192.168.88.3:11434" ];
+    socketConfig = {
+      FreeBind = true; # the network may not be up yet
+      # Drop the connection about 2 minutes after the Pi vanishes without closing it.
+      # The 30 minutes only count while no connection is open.
+      KeepAlive = true;
+      KeepAliveTimeSec = 60;
+      KeepAliveIntervalSec = 10;
+      KeepAliveProbes = 6;
+    };
+  };
+  systemd.services.ollama-on-demand = {
+    description = "Start Ollama when the Pi asks for it";
+    requires = [
+      "ollama.service"
+      "ollama-on-demand.socket"
+    ];
+    after = [
+      "ollama.service"
+      "ollama-on-demand.socket"
+    ];
+    serviceConfig.ExecStart = "${config.systemd.package}/lib/systemd/systemd-socket-proxyd --exit-idle-time=30min 127.0.0.1:11434";
+  };
+  systemd.services.ollama = {
+    wantedBy = lib.mkForce [ ];
+    unitConfig.StopWhenUnneeded = true;
+    # Counts as started once it answers, so the first request isn't refused
+    postStart = "${lib.getExe pkgs.curl} -s --retry 60 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:11434/api/version";
+  };
 
   # Allow only the Pi to reach port 11434. Use ONE of these.
   # Tailscale accepts everything from its own interface before nixos-fw runs, so
