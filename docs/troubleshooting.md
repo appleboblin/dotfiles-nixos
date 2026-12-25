@@ -76,6 +76,7 @@ These parts of the config look odd, but they're there on purpose.
 | `nixos/default.nix`, gvfs                | Forces `pkgs.gnome.gvfs`. The default package gave a gvfs error.        |
 | `nixos/default.nix`, udev                | `uaccess` rules in a `70-` file. They must load before `73-seat-late.rules`, and `extraRules` loads too late. |
 | `home-manager/default.nix`, Orca Slicer  | WebKit rendering workarounds, plus Python on `PATH`.                    |
+| `hosts/desktop/configuration.nix`, `networking.localCommands` | Routing rule that comes before Tailscale's. The Pi advertises its own LAN address, so replies to it left through Tailscale and got lost. |
 | `hosts/framework/configuration.nix`      | Restarts `fprintd` after resume. The reader stops responding after suspend otherwise. |
 | `hosts/framework/bluetooth-power.nix`    | Captures `bluetoothctl show` before `grep -q`. Piping it directly can cause SIGPIPE under `pipefail`. |
 | `hosts/framework/low-battery-shutdown.nix`, fprintd restart | Uses `systemd-run --on-active`. Calling suspend or restart directly from inside `suspend.target` fails. |
