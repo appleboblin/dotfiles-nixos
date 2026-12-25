@@ -79,4 +79,4 @@ These parts of the config look odd, but they're there on purpose.
 | `hosts/framework/configuration.nix`      | Restarts `fprintd` after resume. The reader stops responding after suspend otherwise. |
 | `hosts/framework/bluetooth-power.nix`    | Captures `bluetoothctl show` before `grep -q`. Piping it directly can cause SIGPIPE under `pipefail`. |
 | `hosts/framework/low-battery-shutdown.nix`, fprintd restart | Uses `systemd-run --on-active`. Calling suspend or restart directly from inside `suspend.target` fails. |
-| `hosts/desktop/configuration.nix`        | Ollama removed from `wantedBy`. Only runs when started by hand.         |
+| `hosts/desktop/configuration.nix`        | Ollama removed from `wantedBy`. `ollama-on-demand` starts it on request. |
