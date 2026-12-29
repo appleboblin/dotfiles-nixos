@@ -210,6 +210,7 @@
     ];
     openssh.authorizedKeys.keyFiles = [
       ./keys/id_ed25519.pub
+      ./keys/id_yubi_desktop.pub
     ];
   };
 
