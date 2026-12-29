@@ -8,6 +8,11 @@ let
   loginBox = import ../../home-manager/graphical/noctalia-login-box.nix;
 in
 {
+  imports = [
+    ./hermes.nix
+    ./llama-swap.nix
+  ];
+
   services = {
     easyeffects.enable = true;
   };

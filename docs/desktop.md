@@ -34,6 +34,30 @@ Ollama is installed with ROCm support, but it doesn't start at boot. The first r
 
 To use it on the desktop itself, put the address in front, as in `OLLAMA_HOST=192.168.88.3 ollama list`. That starts it too. Plain `ollama list` goes to `127.0.0.1`, which only works while Ollama is already running. That's on purpose: every open OpenCode asks there for the model list all day, and would never let Ollama stop. `sudo systemctl start ollama` doesn't work any more, because it stops again right away.
 
+## Local models (llama-swap)
+
+`hosts/desktop/llama-swap.nix` serves the local models in `~/models` at one OpenAI-compatible address, `http://127.0.0.1:8090/v1`. A request names the model, and llama-swap starts it, unloading whichever was loaded. The first request to a model waits for it to load (about 40 to 60 seconds). Each model unloads after 15 minutes idle. llama-swap itself runs all the time but holds no video memory.
+
+| Name | Model |
+|---|---|
+| `qwen4-unsloth` | Qwen4 35B-A3B, Unsloth UD-IQ4_XS, the default |
+| `qwen4-official` | Qwen4 35B-A3B, Ollama's official Q4_K_M, a hard link into the `~/models/ollama` store |
+| `qwen4-uncensored` | Qwen4 35B-A3B, AtomicChat AD-IQ4_XS, which doesn't refuse |
+| `devstral-small-2` | Devstral Small 2 24B (Mistral's coding model), Unsloth UD-Q4_K_XL. Its context memory is stored at 8 bits to fit 64k. Sees images. |
+| `qwen3.8-unsloth` | Qwen3.8 27B, Unsloth UD-Q4_K_XL. The Pi uses the same model through the system Ollama, but that Ollama's store is private to its service, so this is a second copy. |
+
+All of them run with 64k context and tool calls. `qwen4-unsloth`, `qwen3.8-unsloth` and `devstral-small-2` also see images: each loads its model's vision file (`mmproj-BF16.gguf` beside the model), and `hermes.nix` marks them with `supports_vision`, so Hermes sends them images directly. The other two have no room left for a vision file at 64k, so Hermes gives them a text description of an image instead. llama-swap also has a web page at `http://127.0.0.1:8090/ui` showing the models, and `curl http://127.0.0.1:8090/running` shows which one is loaded. `journalctl --user -u llama-swap` shows the log. To add a model, add an entry to `llama-swap.nix`.
+
+Only one fits in the 24 GB card. If the system Ollama above is loaded for the Pi, a model here won't fit and the request fails. Stop one first.
+
+## Hermes Agent
+
+[Hermes Agent](https://github.com/NousResearch/hermes-agent) is set up in `hosts/desktop/hermes.nix`. Run `hermes` in a terminal, or open the desktop app: "Hermes" in the launcher, or `hermes-desktop`. Both use the same settings, memory and sessions in `~/.hermes`. It uses the models above, starting with `qwen4-unsloth`. Start with another model with `hermes -m qwen4-official`. Inside Hermes, `/model` switches for the rest of the session; Hermes's docs write it as `/model custom:qwen4-uncensored`. It needs at least 64k tokens of context, so the 16k system Ollama won't do.
+
+Hermes runs shell commands on the desktop as you. Approvals are set to `manual`, so it asks before every command it flags as risky. There's no messaging gateway and no service starts at login. Running `hermes` does start a small local helper (`hermes gateway run --sessions-only --idle-exit`) that keeps sessions and is meant to quit by itself once idle. If one is left behind, `pkill -f 'hermes_cli.main.*gateway run'` stops it.
+
+The settings in `hermes.nix` are merged into `~/.hermes/config.yaml` on every `rebuild`. Because Nix manages the config, `hermes config set` and `hermes model` refuse to change anything, so add or change settings under `settings` in `hermes.nix`. Memory, sessions and skills also live in `~/.hermes`, and Nix leaves them alone.
+
 ## Torrents through Proton VPN
 
 Transmission is off by default and only gets turned on when it's needed. While it's off, the VPN tunnel, the port forwarding, and Tremotesf are off too. To turn it on, set `services.transmission.enable` to `true` in `hosts/desktop/configuration.nix` and run `rebuild`. Set it back to `false` when you're done. Downloads stay on the disk after that, so move or delete the ones you don't need.

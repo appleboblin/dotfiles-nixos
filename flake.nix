@@ -44,6 +44,14 @@
 
     # Networking
     vpn-confinement.url = "github:Maroka-chan/VPN-Confinement";
+
+    # AI
+    hermes-agent = {
+      # v1.1.2 doesn't build with Nix: it patches a patchelf that already has the fix
+      url = "github:NousResearch/hermes-agent/v1.1.1";
+      # Own nixpkgs on purpose: its patchelf patch doesn't apply to ours
+      inputs.home-manager.follows = "home-manager";
+    };
   };
 
   outputs =
