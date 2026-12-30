@@ -41,7 +41,7 @@ nixos/                system config shared by every host
   games.nix             the custom.games option
   virtualisation.nix    extras for libvirtd and docker
   tailscale.nix, localsend.nix, transmission.nix, fonts.nix
-  keys/                 my SSH public key
+  keys/                 my SSH public keys: the old file key and the desktop, keychain and backup YubiKeys
 home-manager/         user config shared by every host
   default.nix           apps, default apps, folders, and git
   graphical/            Noctalia and Umbriel settings, keybinds, and window rules
