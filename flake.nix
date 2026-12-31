@@ -29,10 +29,8 @@
     luciole.url = "github:noctalia-dev/luciole/cachix";
 
     # Apps
-    spicetify-nix = {
-      url = "github:Gerg-L/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Own nixpkgs on purpose: following ours would miss its binary cache
+    sonora.url = "github:sonorahq/sonora/stable";
     nixvim = {
       url = "github:nix-community/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -33,7 +33,7 @@
         "vesktop"
         "^app\\.fluxer\\.FluxerDesktop$"
         "^element-desktop$"
-        "spotify"
+        "^sonora$"
       ];
       default_workspace = "stuff";
       default_maximize = true;

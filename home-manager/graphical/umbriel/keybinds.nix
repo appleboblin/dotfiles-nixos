@@ -66,7 +66,7 @@ in
     "Mod+Shift+Return" = once "spawn footclient herdr";
 
     # apps
-    "Mod+S" = once "spawn umbriel-toggle-app spotify spotify";
+    "Mod+S" = once "spawn umbriel-toggle-app sonora sonora";
     "Mod+I" = once "spawn umbriel-toggle-app vesktop vesktop";
     "Mod+Comma" = once "spawn umbriel-toggle-app app.fluxer.FluxerDesktop fluxer-bin";
 
