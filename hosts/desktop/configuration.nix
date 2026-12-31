@@ -150,6 +150,12 @@
   '';
 
   custom.games.enable = true;
+  # The YubiKey that stays plugged into the desktop first, then the keychain and backup keys
+  custom.ssh.identityFiles = [
+    "~/.ssh/id_yubi_desktop"
+    "~/.ssh/id_yubi_daily"
+    "~/.ssh/id_yubi_backup"
+  ];
   # Transmission only goes out through Proton VPN (see docs/desktop.md)
   custom.transmission.vpn.enable = true;
 

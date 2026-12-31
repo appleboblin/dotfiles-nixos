@@ -38,6 +38,7 @@ nixos/                system config shared by every host
   zfs.nix               the ZFS datasets and boot partition
   disk-alerts.nix       the custom.diskAlerts option, with its script in disk-alerts.sh
   noctalia.nix          Noctalia, its login screen, Umbriel, and their binary caches
+  ssh-client.nix        the home network's SSH hosts and host keys, and the custom.ssh.identityFiles option
   games.nix             the custom.games option
   virtualisation.nix    extras for libvirtd and docker
   tailscale.nix, localsend.nix, transmission.nix, fonts.nix
@@ -96,6 +97,14 @@ It also works the other way round. A Home Manager module can read system setting
 | `programs.localsend.enable`      | on      | Opens the firewall for LocalSend                                     |
 
 The desktop turns on `custom.games` and `custom.transmission.vpn`. The laptop doesn't. Transmission itself is off on both, and the VPN option does nothing until you [turn Transmission on](desktop.md#torrents-through-proton-vpn). The laptop turns on `custom.diskAlerts`, and the desktop doesn't yet.
+
+### SSH to the home network
+
+`nixos/ssh-client.nix` gives every host the same `~/.ssh/config` entries for `pi5`, `router`, `router-remote`, `desktop`, `blocker`, `truenas` and `github.com`, and pins their host keys in `/etc/ssh/ssh_known_hosts`, so a new machine doesn't ask to trust them. Other hosts keep SSH's defaults.
+
+Each machine tries its YubiKey keys in order, set by `custom.ssh.identityFiles`. The default is `~/.ssh/id_yubi_daily` (the keychain key), then `~/.ssh/id_yubi_backup`; the desktop puts `~/.ssh/id_yubi_desktop` first. A key that isn't plugged in fails with "device not found", and SSH moves on to the next one. The key files aren't in the repo. On a new machine, plug in each YubiKey and run `ssh-keygen -K` in `~/.ssh`, then rename the files it writes to the names above.
+
+If a host's key changes, for example after a reinstall, update it in `ssh-client.nix`.
 
 ### Disk alerts
 
