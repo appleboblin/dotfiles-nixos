@@ -30,9 +30,13 @@
         "nix-command"
         "flakes"
       ];
-      extra-substituters = [ "https://catppuccin.cachix.org" ];
+      extra-substituters = [
+        "https://catppuccin.cachix.org"
+        "https://sonora.cachix.org"
+      ];
       extra-trusted-public-keys = [
         "catppuccin.cachix.org-1:noG/4HkbhJb+lUAdKrph6LaozJvAeEEZj4N732IysmU="
+        "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q="
       ];
     };
   };

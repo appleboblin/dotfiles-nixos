@@ -12,7 +12,7 @@
     ./nixvim/default.nix
     ./obs-studio.nix
     ./radicle.nix
-    ./spicetify.nix
+    ./sonora.nix
     ./vivaldi.nix
     ./wordcount.nix
     ./zed-editor.nix

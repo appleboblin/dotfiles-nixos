@@ -173,12 +173,12 @@ mod tests {
 
     #[test]
     fn parses_window_with_extra_fields() {
-        let reply = r#"{"ok":{"id":"0x1","app_id":"spotify","title":"Spotify","focused":true,"active":true,"workspace":3,"floating":false}}"#;
+        let reply = r#"{"ok":{"id":"0x1","app_id":"sonora","title":"Sonora","focused":true,"active":true,"workspace":3,"floating":false}}"#;
         let value = parse_reply(reply).expect("reply should parse");
         let window: Window = serde_json::from_value(value).expect("window should parse");
         assert_eq!(window.id, "0x1");
-        assert_eq!(window.app_id, "spotify");
-        assert_eq!(window.title, "Spotify");
+        assert_eq!(window.app_id, "sonora");
+        assert_eq!(window.title, "Sonora");
         assert!(window.active);
     }
 

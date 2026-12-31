@@ -229,7 +229,7 @@ in
     umbriel.settings = {
       general.autostart = [
         "vesktop"
-        "spotify"
+        "sonora"
       ];
 
       output.${monitors.left} = {
