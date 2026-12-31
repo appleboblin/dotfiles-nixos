@@ -15,6 +15,7 @@
     ./games.nix
     ./localsend.nix
     ./noctalia.nix
+    ./ssh-client.nix
     ./tailscale.nix
     ./transmission.nix
     ./virtualisation.nix
