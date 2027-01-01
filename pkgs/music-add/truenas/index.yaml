@@ -1,0 +1,5 @@
+import:
+  move: no
+  copy: no
+  write: no
+  group_albums: yes   # playlist folders hold songs from many albums

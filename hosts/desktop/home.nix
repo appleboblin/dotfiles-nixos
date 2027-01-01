@@ -13,6 +13,8 @@ in
     ./llama-swap.nix
   ];
 
+  home.packages = [ (pkgs.callPackage ../../pkgs/music-add { }) ];
+
   services = {
     easyeffects.enable = true;
   };

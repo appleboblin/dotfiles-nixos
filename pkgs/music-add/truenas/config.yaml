@@ -1,0 +1,27 @@
+# beets for new music only: /inbox -> /music
+directory: /music
+library: /config/library.db
+ignore: [".*", "*~", "System Volume Information", "lost+found", audiobook]   # audiobooks stay as they are
+plugins: musicbrainz fetchart embedart inline
+
+import:
+  autotag: no              # keep the tags the files came with
+  write: no
+  move: yes
+  quiet: yes
+  duplicate_action: keep   # best.py then keeps the best copy of each song
+  log: /config/import.log
+
+item_fields:
+  disc_and_track: "f'{disc}-{track:02d}' if disctotal > 1 else f'{track:02d}'"
+
+# Same shape as the existing library: Artist/Album/NN Title
+paths:
+  default: $albumartist/$album/$disc_and_track $title
+  comp: Various Artists/$album/$disc_and_track $title
+  singleton: $artist/$title/01 $title
+
+fetchart:
+  sources: [filesystem, coverart, itunes]
+embedart:
+  auto: no                 # leave the files as they are; cover.jpg sits next to them

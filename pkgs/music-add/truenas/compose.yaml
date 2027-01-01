@@ -1,0 +1,16 @@
+services:
+  beets:
+    image: lscr.io/linuxserver/beets:2.15.0-ls367
+    user: "3000:3000"
+    group_add: ["950"]
+    init: true
+    entrypoint: ["sh", "/config/watch.sh"]
+    environment:
+      HOME: /tmp
+      BEETSDIR: /config
+      TZ: America/Los_Angeles
+    volumes:
+      - /mnt/zimablade/beets:/config
+      - /mnt/zimablade/share/music-inbox:/inbox
+      - /mnt/zimablade/share/music:/music
+    restart: unless-stopped
