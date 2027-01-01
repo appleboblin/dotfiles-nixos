@@ -27,7 +27,7 @@ for p in "$@"; do
   fi
   echo "Uploading $name"
   # Interrupted uploads stay in .uploading and resume; beets only sees finished ones
-  rsync -rt --partial --info=progress2 --chmod=D2770,F660 -e "ssh -S $sock" -- "$p" "$host:$up/"
+  rsync -rtp --partial --info=progress2 --chmod=D2770,F660 -e "ssh -S $sock" -- "$p" "$host:$up/"
   r "rm -f $inbox/results/$q.txt; mv -- $up/$q $inbox/$kind/$q"
   echo "Tagging..."
   for _ in $(seq 60); do
