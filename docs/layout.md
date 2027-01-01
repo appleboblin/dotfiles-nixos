@@ -53,7 +53,7 @@ hosts/
   desktop/              the desktop
   framework/            both Framework boards, plus amd.nix and intel.nix; secure-boot.nix is AMD only
 templates/            dev environments for the init command
-pkgs/                 programs built from this repo: umbriel-tools (Rust)
+pkgs/                 programs built from this repo: umbriel-tools (Rust), music-add (shell, with the beets app it talks to on TrueNAS)
 .github/workflows/    CI (see ci.md)
 ```
 

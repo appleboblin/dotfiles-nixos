@@ -101,3 +101,20 @@ Waking from USB is set per device in `udev.extraRules`. Two devices are allowed 
 - The ZFS pool isn't encrypted.
 - EasyEffects runs for audio processing.
 - UDP port 5678 is open. MikroTik's Winbox uses it to find routers on the network.
+
+## Music library on TrueNAS
+
+`music-add <album folder | song>` uploads music to TrueNAS, where a beets app files it as `Artist/Album/NN Title`. It keeps the tags the files came with. The command and the app's files are in `pkgs/music-add/`.
+
+- `music-add --tidy-preview`, then `--tidy-report`, shows how the old library would be filed. `--tidy` does it, `--tidy-stop` pauses it.
+- The tidy fixes tags only where an album would fall apart: one album artist per album, no doubled values, one album per game in `Games/`, and `Top 40` songs as singles of their first artist. Old values are in `tidy-tags.tsv` next to `tidy.py`.
+- `music-add --to-buy` lists albums with missing songs.
+- When a song is there twice, the best copy stays and the other goes to `replaced` in the inbox share. Nothing is deleted.
+
+A rebuild installs only the command. After changing a file in `pkgs/music-add/truenas/`, copy it over and restart the beets app:
+
+```
+scp pkgs/music-add/truenas/{*.yaml,*.sh,*.py} truenas:/mnt/zimablade/beets/
+```
+
+`compose.yaml` is what TrueNAS's "Install via YAML" got; changes to it also have to be made in the app's settings there.

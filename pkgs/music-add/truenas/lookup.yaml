@@ -1,0 +1,5 @@
+# Only for files with missing tags: look them up, and leave them in the inbox if unsure
+import:
+  autotag: yes
+  write: yes
+  quiet_fallback: skip
